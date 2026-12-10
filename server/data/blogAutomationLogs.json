@@ -1,5 +1,115 @@
 [
   {
+    "id": "log_1796923320775",
+    "timestamp": "2026-12-10T17:22:00.775Z",
+    "status": "error",
+    "triggerType": "scheduled",
+    "niche": "Autonomous Agentic Workflows & Multi-Agent Swarms",
+    "industry": "Financial Services & FinTech",
+    "systemGenerated": true,
+    "durationMs": 198,
+    "error": "Blog generation failed after 2 attempts: {\"error\":{\"code\":401,\"message\":\"API key not valid. Please pass a valid API key.\",\"status\":\"UNAUTHENTICATED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\"metadata\":{\"method\":\"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\",\"service\":\"generativelanguage.googleapis.com\"}}]}}"
+  },
+  {
+    "id": "log_1796923260773",
+    "timestamp": "2026-12-10T17:21:00.773Z",
+    "status": "error",
+    "triggerType": "scheduled",
+    "niche": "Autonomous Agentic Workflows & Multi-Agent Swarms",
+    "industry": "Financial Services & FinTech",
+    "systemGenerated": true,
+    "durationMs": 194,
+    "error": "Blog generation failed after 2 attempts: {\"error\":{\"code\":401,\"message\":\"API key not valid. Please pass a valid API key.\",\"status\":\"UNAUTHENTICATED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\"metadata\":{\"service\":\"generativelanguage.googleapis.com\",\"method\":\"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\"}}]}}"
+  },
+  {
+    "id": "log_1796923200766",
+    "timestamp": "2026-12-10T17:20:00.766Z",
+    "status": "error",
+    "triggerType": "scheduled",
+    "niche": "Autonomous Agentic Workflows & Multi-Agent Swarms",
+    "industry": "Financial Services & FinTech",
+    "systemGenerated": true,
+    "durationMs": 200,
+    "error": "Blog generation failed after 2 attempts: {\"error\":{\"code\":401,\"message\":\"API key not valid. Please pass a valid API key.\",\"status\":\"UNAUTHENTICATED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\"metadata\":{\"service\":\"generativelanguage.googleapis.com\",\"method\":\"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\"}}]}}"
+  },
+  {
+    "id": "log_1796923140759",
+    "timestamp": "2026-12-10T17:19:00.759Z",
+    "status": "error",
+    "triggerType": "scheduled",
+    "niche": "Autonomous Agentic Workflows & Multi-Agent Swarms",
+    "industry": "Financial Services & FinTech",
+    "systemGenerated": true,
+    "durationMs": 548,
+    "error": "Blog generation failed after 2 attempts: {\"error\":{\"code\":401,\"message\":\"API key not valid. Please pass a valid API key.\",\"status\":\"UNAUTHENTICATED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\"metadata\":{\"method\":\"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\",\"service\":\"generativelanguage.googleapis.com\"}}]}}"
+  },
+  {
+    "id": "log_1796923080755",
+    "timestamp": "2026-12-10T17:18:00.755Z",
+    "status": "error",
+    "triggerType": "scheduled",
+    "niche": "Autonomous Agentic Workflows & Multi-Agent Swarms",
+    "industry": "Financial Services & FinTech",
+    "systemGenerated": true,
+    "durationMs": 523,
+    "error": "Blog generation failed after 2 attempts: {\"error\":{\"code\":401,\"message\":\"API key not valid. Please pass a valid API key.\",\"status\":\"UNAUTHENTICATED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\"metadata\":{\"method\":\"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\",\"service\":\"generativelanguage.googleapis.com\"}}]}}"
+  },
+  {
+    "id": "log_1796923020746",
+    "timestamp": "2026-12-10T17:17:00.746Z",
+    "status": "error",
+    "triggerType": "scheduled",
+    "niche": "Autonomous Agentic Workflows & Multi-Agent Swarms",
+    "industry": "Financial Services & FinTech",
+    "systemGenerated": true,
+    "durationMs": 199,
+    "error": "Blog generation failed after 2 attempts: {\"error\":{\"code\":401,\"message\":\"API key not valid. Please pass a valid API key.\",\"status\":\"UNAUTHENTICATED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\"metadata\":{\"service\":\"generativelanguage.googleapis.com\",\"method\":\"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\"}}]}}"
+  },
+  {
+    "id": "log_1796922960745",
+    "timestamp": "2026-12-10T17:16:00.745Z",
+    "status": "error",
+    "triggerType": "scheduled",
+    "niche": "Autonomous Agentic Workflows & Multi-Agent Swarms",
+    "industry": "Financial Services & FinTech",
+    "systemGenerated": true,
+    "durationMs": 682,
+    "error": "Blog generation failed after 2 attempts: {\"error\":{\"code\":401,\"message\":\"API key not valid. Please pass a valid API key.\",\"status\":\"UNAUTHENTICATED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\"metadata\":{\"method\":\"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\",\"service\":\"generativelanguage.googleapis.com\"}}]}}"
+  },
+  {
+    "id": "log_1796922900744",
+    "timestamp": "2026-12-10T17:15:00.744Z",
+    "status": "error",
+    "triggerType": "scheduled",
+    "niche": "Autonomous Agentic Workflows & Multi-Agent Swarms",
+    "industry": "Financial Services & FinTech",
+    "systemGenerated": true,
+    "durationMs": 471,
+    "error": "Blog generation failed after 2 attempts: {\"error\":{\"code\":401,\"message\":\"API key not valid. Please pass a valid API key.\",\"status\":\"UNAUTHENTICATED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\"metadata\":{\"method\":\"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\",\"service\":\"generativelanguage.googleapis.com\"}}]}}"
+  },
+  {
+    "id": "log_1796922840737",
+    "timestamp": "2026-12-10T17:14:00.737Z",
+    "status": "error",
+    "triggerType": "scheduled",
+    "niche": "Autonomous Agentic Workflows & Multi-Agent Swarms",
+    "industry": "Financial Services & FinTech",
+    "systemGenerated": true,
+    "durationMs": 557,
+    "error": "Blog generation failed after 2 attempts: {\"error\":{\"code\":401,\"message\":\"API key not valid. Please pass a valid API key.\",\"status\":\"UNAUTHENTICATED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\"metadata\":{\"method\":\"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\",\"service\":\"generativelanguage.googleapis.com\"}}]}}"
+  },
+  {
+    "id": "log_1796922780734",
+    "timestamp": "2026-12-10T17:13:00.734Z",
+    "status": "error",
+    "triggerType": "scheduled",
+    "niche": "Autonomous Agentic Workflows & Multi-Agent Swarms",
+    "industry": "Financial Services & FinTech",
+    "systemGenerated": true,
+    "durationMs": 441,
+    "error": "Blog generation failed after 2 attempts: {\"error\":{\"code\":401,\"message\":\"API key not valid. Please pass a valid API key.\",\"status\":\"UNAUTHENTICATED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\"metadata\":{\"method\":\"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\",\"service\":\"generativelanguage.googleapis.com\"}}]}}"
+  },
+  {
     "id": "log_1796922720722",
     "timestamp": "2026-12-10T17:12:00.722Z",
     "status": "error",
