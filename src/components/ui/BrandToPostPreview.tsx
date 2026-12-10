@@ -43,7 +43,7 @@ export function BrandToPostPreview({ className = '' }: BrandToPostPreviewProps) 
           <img
             src="/b2p_logo.png"
             alt="BrandToPost"
-            className="w-7 h-7 rounded-lg object-contain shrink-0"
+            className="w-7 h-7 rounded-lg object-contain border border-white/10 shrink-0"
           />
           <div className="min-w-0">
             <div className="text-xs sm:text-sm font-medium text-[#F2F4F3] truncate">

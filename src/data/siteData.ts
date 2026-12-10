@@ -30,6 +30,7 @@ export interface Venture {
   name: string;
   category: string;
   logo: string;
+  pillLogo?: string;
   logoAlt: string;
   logoClass: string;
   image?: string;
@@ -365,7 +366,7 @@ export const VENTURES: Venture[] = [
     category: 'AI Social & Content Platform',
     logo: '/b2p_logo.png',
     logoAlt: 'BrandToPost Logo',
-    logoClass: 'h-9 w-9 rounded-xl object-contain',
+    logoClass: 'h-9 w-9 rounded-xl object-contain border border-white/10',
     oneLiner: 'Turns your website and brand voice into weekly social posts automatically.',
     summary:
       'We built BrandToPost because founders and small teams were tired of spending thousands on slow agencies just to get a few social posts a month. BrandToPost learns your business from your site and docs, then writes, formats, and schedules posts across LinkedIn, Instagram, and X.',
@@ -388,9 +389,10 @@ export const VENTURES: Venture[] = [
     id: 'knwn',
     name: 'KNWN',
     category: 'Film & Commercial Crew Network',
-    logo: '/weareknwn_logo.png',
+    logo: '/knwn_logo.svg',
+    pillLogo: '/knwn_icon.svg',
     logoAlt: 'KNWN Logo',
-    logoClass: 'h-6 w-auto object-contain',
+    logoClass: 'h-6 sm:h-7 w-auto object-contain',
     image: '/knwn_bts.jpg',
     oneLiner: 'Lets directors book vetted cinema crews and verified camera gear directly.',
     summary:
@@ -443,13 +445,13 @@ export const PARTNER_LOGOS: PartnerLogo[] = [
   {
     name: 'BrandToPost',
     src: '/b2p_logo.png',
-    imgClass: 'h-7 w-7 rounded-lg object-contain',
+    imgClass: 'h-7 w-7 rounded-lg object-contain border border-white/10',
     showLabel: true,
   },
   {
     name: 'KNWN',
-    src: '/weareknwn_logo.png',
-    imgClass: 'h-4 sm:h-5 w-auto object-contain opacity-85 hover:opacity-100 transition-opacity',
+    src: '/knwn_logo.svg',
+    imgClass: 'h-5 sm:h-6 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity',
   },
   {
     name: 'Superhero Gym',

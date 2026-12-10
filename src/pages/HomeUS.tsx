@@ -226,7 +226,7 @@ export function HomeUS() {
                       <img
                         src={venture.logo}
                         alt={venture.logoAlt}
-                        className={venture.id === 'knwn' ? 'h-4 w-auto object-contain' : 'h-7 w-auto object-contain'}
+                        className={venture.id === 'knwn' ? 'h-5 w-auto object-contain' : 'h-7 w-auto object-contain'}
                       />
                     </div>
                   )}

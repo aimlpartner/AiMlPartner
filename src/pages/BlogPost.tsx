@@ -82,7 +82,7 @@ export function renderInlineMarkdown(text: string): React.ReactNode {
       return (
         <code
           key={idx}
-          className="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs text-[#FF5500] border border-white/10"
+          className="px-1.5 py-0.5 rounded bg-[#181C22] font-mono text-xs text-[#6EC1A5] border border-white/[0.08]"
         >
           {inner}
         </code>
@@ -719,7 +719,20 @@ export function BlogPost() {
     }
   };
 
-  // Custom Markdown Rendering with high-polish Saturn aesthetics
+  const getAuthorInitials = (name?: string) => {
+    const clean = (name || 'AIML Partner').trim();
+    const parts = clean.split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+    return clean.slice(0, 2).toUpperCase();
+  };
+
+  const hasCustomAvatar = (avatar?: string) =>
+    Boolean(avatar && !avatar.includes('/team_'));
+
+  const hasRealCover = (cover?: string) =>
+    Boolean(cover && !cover.includes('blog_saturn_bg'));
+
+  // Custom Markdown Rendering with clean Deep Charcoal + Sage typography
   const renderMarkdownContent = (markdownText: string) => {
     if (!markdownText) return null;
 
@@ -731,7 +744,7 @@ export function BlogPost() {
     return blocks.map((block, idx) => {
       // Horizontal rule
       if (block.type === 'hr') {
-        return <hr key={idx} className="border-white/10 my-10" />;
+        return <hr key={idx} className="border-white/[0.08] my-10" />;
       }
 
       // Code blocks
@@ -741,20 +754,21 @@ export function BlogPost() {
         const codeBody = block.content || '';
 
         return (
-          <div key={idx} className="my-8 rounded-2xl overflow-hidden border border-white/10 bg-[#0A0A0C] shadow-2xl relative group">
-            <div className="flex items-center justify-between px-4 py-2.5 bg-white/[0.03] border-b border-white/10 text-xs font-mono text-zinc-400">
+          <div key={idx} className="my-8 rounded-2xl overflow-hidden border border-white/[0.08] bg-[#13161B] relative group">
+            <div className="flex items-center justify-between px-4 py-2.5 bg-white/[0.03] border-b border-white/[0.06] text-xs font-mono text-[#9BA3A0]">
               <div className="flex items-center gap-2">
-                <Terminal size={14} className="text-[#FF5500]" />
-                <span className="uppercase text-[11px] font-bold tracking-wider">{codeLang}</span>
+                <Terminal size={14} className="text-[#6EC1A5]" />
+                <span className="uppercase text-[11px] font-medium tracking-wider">{codeLang}</span>
               </div>
               <button
+                type="button"
                 onClick={() => handleCopyCode(codeBody, thisCodeIdx)}
-                className="flex items-center gap-1.5 text-zinc-400 hover:text-white px-2.5 py-1 rounded bg-white/5 hover:bg-white/10 transition-all cursor-pointer text-[11px]"
+                className="flex items-center gap-1.5 text-[#9BA3A0] hover:text-[#F2F4F3] px-2.5 py-1 rounded bg-white/[0.05] hover:bg-white/[0.1] transition-colors cursor-pointer text-[11px]"
               >
                 {copiedCodeIndex === thisCodeIdx ? (
                   <>
-                    <Check size={12} className="text-green-400" />
-                    <span className="text-green-400 font-semibold">Copied!</span>
+                    <Check size={12} className="text-[#6EC1A5]" />
+                    <span className="text-[#6EC1A5] font-medium">Copied</span>
                   </>
                 ) : (
                   <>
@@ -764,7 +778,7 @@ export function BlogPost() {
                 )}
               </button>
             </div>
-            <pre className="p-5 font-mono text-xs sm:text-sm text-zinc-300 overflow-x-auto leading-relaxed selection:bg-[#FF5500]/30">
+            <pre className="p-5 font-mono text-xs sm:text-sm text-[#D7DDD9] overflow-x-auto leading-relaxed selection:bg-[#6EC1A5]/25">
               <code>{codeBody}</code>
             </pre>
           </div>
@@ -774,10 +788,10 @@ export function BlogPost() {
       // Blockquotes
       if (block.type === 'blockquote') {
         return (
-          <div key={idx} className="my-8 p-6 rounded-2xl bg-gradient-to-r from-[#FF5500]/10 via-[#FF5500]/5 to-transparent border-l-4 border-[#FF5500] backdrop-blur-sm">
+          <div key={idx} className="my-8 p-6 rounded-r-2xl bg-[#13161B] border-l-2 border-[#6EC1A5]">
             <div className="flex items-start gap-3">
-              <Quote size={20} className="text-[#FF5500] shrink-0 mt-0.5" />
-              <div className="font-sans text-base sm:text-lg text-zinc-200 italic leading-relaxed font-medium">
+              <Quote size={18} className="text-[#6EC1A5] shrink-0 mt-1" />
+              <div className="font-sans text-base sm:text-lg text-[#F2F4F3] leading-relaxed font-normal">
                 {renderInlineMarkdown(block.content || '')}
               </div>
             </div>
@@ -796,20 +810,20 @@ export function BlogPost() {
         if (block.level === 1 || block.level === 2) {
           return (
             <div key={idx} id={headingId} className={`scroll-mt-28 ${isFirst ? 'pt-1' : 'pt-8'} mb-4`}>
-              <h2 className="text-2xl sm:text-3xl font-display font-black text-white tracking-tight leading-tight flex items-baseline gap-3 group">
+              <h2 className="text-2xl sm:text-3xl font-medium text-[#F2F4F3] tracking-[-0.02em] leading-tight flex items-baseline gap-3 group">
                 <span>{block.text}</span>
-                <a href={`#${headingId}`} className="text-zinc-600 hover:text-[#FF5500] opacity-0 group-hover:opacity-100 transition-opacity text-sm font-mono font-normal">
+                <a href={`#${headingId}`} className="text-[#6C7572] hover:text-[#6EC1A5] opacity-0 group-hover:opacity-100 transition-opacity text-sm font-mono font-normal">
                   #
                 </a>
               </h2>
-              <div className="h-0.5 w-16 bg-gradient-to-r from-[#FF5500] to-transparent mt-2 mb-4" />
+              <div className="h-px w-full bg-white/[0.06] mt-3 mb-4" />
             </div>
           );
         }
 
         return (
           <div key={idx} id={headingId} className="scroll-mt-28 pt-4 mb-3">
-            <h3 className="text-xl sm:text-2xl font-display font-bold text-white tracking-tight">
+            <h3 className="text-xl sm:text-2xl font-medium text-[#F2F4F3] tracking-[-0.015em]">
               {block.text}
             </h3>
           </div>
@@ -819,10 +833,10 @@ export function BlogPost() {
       // Bullet List
       if (block.type === 'bullet-list' && block.items) {
         return (
-          <ul key={idx} className="my-5 space-y-2.5 pl-2">
+          <ul key={idx} className="my-5 space-y-2.5 pl-1">
             {block.items.map((item, itemIdx) => (
-              <li key={itemIdx} className="flex items-start gap-3 text-sm sm:text-base text-zinc-300 leading-relaxed">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#FF5500] mt-2.5 shrink-0 shadow-[0_0_8px_rgba(255,85,0,0.8)]" />
+              <li key={itemIdx} className="flex items-start gap-3 text-sm sm:text-base text-[#D7DDD9] leading-[1.65]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#6EC1A5] mt-2.5 shrink-0" />
                 <div className="flex-1">
                   {renderInlineMarkdown(item)}
                 </div>
@@ -835,10 +849,10 @@ export function BlogPost() {
       // Ordered List
       if (block.type === 'ordered-list' && block.items) {
         return (
-          <ol key={idx} className="my-5 space-y-3 pl-2">
+          <ol key={idx} className="my-5 space-y-3 pl-1">
             {block.items.map((item, itemIdx) => (
-              <li key={itemIdx} className="flex items-start gap-3 text-sm sm:text-base text-zinc-300 leading-relaxed">
-                <span className="font-mono text-xs font-bold text-[#FF5500] bg-[#FF5500]/10 border border-[#FF5500]/20 rounded-md w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">
+              <li key={itemIdx} className="flex items-start gap-3 text-sm sm:text-base text-[#D7DDD9] leading-[1.65]">
+                <span className="text-xs font-medium text-[#6EC1A5] bg-[#6EC1A5]/15 border border-[#6EC1A5]/25 rounded-md w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">
                   {itemIdx + 1}
                 </span>
                 <div className="flex-1">
@@ -852,7 +866,7 @@ export function BlogPost() {
 
       // Paragraph
       return (
-        <p key={idx} className="text-sm sm:text-base text-zinc-300 leading-relaxed my-4 font-normal">
+        <p key={idx} className="text-sm sm:text-base text-[#D7DDD9] leading-[1.7] my-4 font-normal">
           {renderInlineMarkdown(block.content || '')}
         </p>
       );
@@ -861,30 +875,30 @@ export function BlogPost() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center font-sans">
-        <div className="w-12 h-12 border-2 border-[#FF5500] border-t-transparent rounded-full animate-spin mb-4" />
-        <p className="text-zinc-400 font-mono text-xs uppercase tracking-widest">Loading Article...</p>
+      <div className="min-h-screen bg-[#0D0F12] text-[#F2F4F3] flex flex-col items-center justify-center font-sans">
+        <div className="w-10 h-10 border-2 border-[#6EC1A5] border-t-transparent rounded-full animate-spin mb-4" />
+        <p className="text-[#6C7572] text-xs uppercase tracking-[0.12em]">Loading article...</p>
       </div>
     );
   }
 
   if (!post) {
     return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center font-sans px-6">
+      <div className="min-h-screen bg-[#0D0F12] text-[#F2F4F3] flex items-center justify-center font-sans px-6">
         <div className="text-center max-w-md">
-          <div className="w-16 h-16 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center mx-auto mb-6 text-[#FF5500]">
-            <BookOpen size={28} />
+          <div className="w-14 h-14 bg-[#13161B] border border-white/[0.08] rounded-2xl flex items-center justify-center mx-auto mb-6 text-[#6EC1A5]">
+            <BookOpen size={24} />
           </div>
-          <h1 className="text-3xl font-display font-extrabold text-white mb-3">Post Not Found</h1>
-          <p className="text-zinc-400 text-sm mb-8 leading-relaxed">
-            The article you are looking for may have been moved, updated, or does not exist yet.
+          <h1 className="text-3xl font-medium text-[#F2F4F3] mb-3">Article not found.</h1>
+          <p className="text-[#9BA3A0] text-sm mb-8 leading-relaxed">
+            The article you are looking for may have been moved or does not exist.
           </p>
           <Link
             to="/blog"
-            className="inline-flex items-center gap-2 bg-[#FF5500] hover:bg-orange-600 text-black font-bold px-6 py-3 rounded-full transition-all"
+            className="inline-flex items-center gap-2 bg-[#6EC1A5] hover:bg-[#82D0B6] text-[#0B0E0D] font-medium text-sm px-6 py-3 rounded-full transition-colors"
           >
             <ArrowLeft size={16} />
-            Back to Blog Hub
+            Back to blog
           </Link>
         </div>
       </div>
@@ -904,11 +918,11 @@ export function BlogPost() {
     "datePublished": post.publishedAt,
     "author": {
       "@type": "Person",
-      "name": post.author?.name || "AIMLPartner Research Lab"
+      "name": post.author?.name || "AIML Partner"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "AIMLPartner",
+      "name": "AIML Partner",
       "logo": {
         "@type": "ImageObject",
         "url": "https://aimlpartner.com/aimlpartner_logo.png"
@@ -921,7 +935,7 @@ export function BlogPost() {
   };
 
   return (
-    <div className="bg-black text-white min-h-screen font-sans selection:bg-[#FF5500] selection:text-black relative overflow-x-clip">
+    <div className="bg-[#0D0F12] text-[#F2F4F3] min-h-screen font-sans selection:bg-[#6EC1A5] selection:text-[#0B0E0D] relative overflow-x-clip">
       <SEO
         title={cleanPlainText(post.seo?.metaTitle || post.title)}
         description={cleanPlainText(post.seo?.metaDescription || post.excerpt)}
@@ -931,104 +945,104 @@ export function BlogPost() {
 
       {/* Sticky Reading Progress Bar */}
       <div 
-        className="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-[#FF5500] via-orange-400 to-[#FF8844] z-50 transition-all duration-75 shadow-[0_0_12px_rgba(255,85,0,0.8)]"
+        className="fixed top-0 left-0 h-[2px] bg-[#6EC1A5] z-50 transition-all duration-75"
         style={{ width: `${readingProgress}%` }}
       />
 
-      {/* Full-Bleed Hero Section (Not in a card) with Clearly Visible Generated Image Background */}
-      <header className="relative w-full overflow-hidden min-h-[520px] lg:min-h-[620px] pt-32 sm:pt-36 pb-16 flex flex-col justify-end border-b border-white/10">
-        {/* Full Cover Image Background - Clearly Visible */}
-        {post.coverImage && (
+      {/* Article Hero Header */}
+      <header className="relative w-full overflow-hidden pt-32 sm:pt-36 pb-14 border-b border-white/[0.06] bg-[#0D0F12]">
+        {hasRealCover(post.coverImage) ? (
           <div className="absolute inset-0 z-0">
             <img 
               src={post.coverImage} 
               alt={post.title}
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-cover object-center opacity-45"
             />
-            {/* Subtle, translucent gradients: art is vividly visible while text is sharp */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/40" />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0D0F12] via-[#0D0F12]/70 to-[#0D0F12]/60" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0D0F12]/90 via-[#0D0F12]/40 to-transparent" />
           </div>
+        ) : (
+          <div
+            className="absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[360px] rounded-full blur-[160px] pointer-events-none"
+            style={{ background: 'rgba(45, 95, 73, 0.14)' }}
+          />
         )}
 
-        {/* Hero Foreground Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
-          {/* Top Row: Breadcrumbs */}
-          <div className="flex items-center gap-2 text-xs font-mono text-zinc-300 bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15 shadow-sm w-fit mb-8">
-            <Link to="/" className="hover:text-white transition-colors">Home</Link>
-            <ChevronRight size={12} className="text-zinc-500" />
-            <Link to="/blog" className="hover:text-white transition-colors">Blog</Link>
-            <ChevronRight size={12} className="text-zinc-500" />
-            <span className="text-[#FF5500] font-semibold truncate max-w-xs">{post.category}</span>
+        <div className="relative z-10 max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-16 w-full">
+          {/* Breadcrumbs */}
+          <div className="flex items-center gap-2 text-xs text-[#9BA3A0] bg-[#13161B]/90 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/[0.08] w-fit mb-8">
+            <Link to="/" className="hover:text-[#F2F4F3] transition-colors">Home</Link>
+            <ChevronRight size={12} className="text-[#6C7572]" />
+            <Link to="/blog" className="hover:text-[#F2F4F3] transition-colors">Blog</Link>
+            <ChevronRight size={12} className="text-[#6C7572]" />
+            <span className="text-[#6EC1A5] font-medium truncate max-w-xs">{post.category}</span>
           </div>
 
-          {/* Center: Metadata, H1, and Excerpt */}
           <div className="max-w-4xl">
-            <div className="flex flex-wrap items-center gap-3 mb-6">
-              <span className="text-xs font-mono text-[#FF5500] bg-[#FF5500]/15 px-3.5 py-1.5 rounded-full font-bold tracking-widest uppercase border border-[#FF5500]/30 shadow-[0_0_15px_rgba(255,85,0,0.2)]">
+            <div className="flex flex-wrap items-center gap-2.5 mb-6">
+              <span className="text-xs font-medium text-[#6EC1A5] bg-[#6EC1A5]/15 px-3 py-1 rounded-full">
                 {post.category}
               </span>
-              <span className="text-xs font-mono text-zinc-300 bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
+              <span className="text-xs text-[#9BA3A0] bg-[#13161B] px-3 py-1 rounded-full border border-white/[0.07]">
                 {post.industry}
               </span>
-              <span className="text-xs text-zinc-300 font-mono flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15">
-                <Clock size={13} className="text-[#FF5500]" />
+              <span className="text-xs text-[#9BA3A0] flex items-center gap-1.5 bg-[#13161B] px-3 py-1 rounded-full border border-white/[0.07]">
+                <Clock size={12} className="text-[#6EC1A5]" />
                 {post.readTime}
               </span>
-              <span className="text-xs text-zinc-300 font-mono flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15">
-                <Calendar size={13} className="text-[#FF5500]" />
+              <span className="text-xs text-[#9BA3A0] flex items-center gap-1.5 bg-[#13161B] px-3 py-1 rounded-full border border-white/[0.07]">
+                <Calendar size={12} className="text-[#6EC1A5]" />
                 {formatDate(post.publishedAt)}
               </span>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.1] mb-6 drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-medium tracking-[-0.03em] text-[#F2F4F3] leading-[1.08] mb-6">
               {cleanPlainText(post.title)}
             </h1>
 
-            <p className="font-sans text-base sm:text-lg md:text-xl text-zinc-100 leading-relaxed font-normal max-w-3xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)] mb-8">
+            <p className="text-base sm:text-lg lg:text-[1.15rem] text-[#9BA3A0] leading-[1.6] max-w-3xl mb-8">
               {cleanPlainText(post.excerpt)}
             </p>
           </div>
 
-          {/* Bottom Row: Author Attribution Card & Social Share Buttons */}
-          <div className="border-t border-white/15 pt-6 mt-4 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5 bg-black/60 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/15">
-              {post.author?.avatar ? (
+          {/* Author & Share Row */}
+          <div className="border-t border-white/[0.08] pt-6 mt-4 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5 bg-[#13161B]/90 backdrop-blur-sm px-4 py-2.5 rounded-2xl border border-white/[0.07]">
+              {hasCustomAvatar(post.author?.avatar) ? (
                 <img 
-                  src={post.author.avatar} 
-                  alt={post.author.name} 
-                  className="w-11 h-11 rounded-full object-cover border border-[#FF5500]/40 shadow-[0_0_10px_rgba(255,85,0,0.3)]" 
+                  src={post.author!.avatar} 
+                  alt={post.author!.name} 
+                  className="w-10 h-10 rounded-full object-cover border border-[#6EC1A5]/30" 
                 />
               ) : (
-                <div className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-[#FF5500]">
-                  <User size={20} />
+                <div className="w-10 h-10 rounded-full bg-[#6EC1A5]/15 border border-[#6EC1A5]/30 flex items-center justify-center text-xs font-medium text-[#6EC1A5]">
+                  {getAuthorInitials(post.author?.name)}
                 </div>
               )}
               <div>
-                <div className="font-bold text-white text-sm flex items-center gap-2">
-                  <span>{post.author?.name || 'AIMLPartner Lab'}</span>
-                  <span className="text-[10px] font-mono text-[#FF5500] bg-[#FF5500]/15 px-2 py-0.5 rounded border border-[#FF5500]/30 font-semibold">Verified</span>
+                <div className="font-medium text-[#F2F4F3] text-sm">
+                  {post.author?.name || 'AIML Partner'}
                 </div>
-                <div className="text-xs text-zinc-400 font-medium">{post.author?.role || 'Enterprise AI Engineer'}</div>
+                <div className="text-xs text-[#6C7572]">{post.author?.role || 'AIML Partner Team'}</div>
               </div>
             </div>
 
-            {/* Social Share Buttons */}
-            <div className="flex items-center gap-2 bg-black/60 backdrop-blur-md px-3 py-2 rounded-2xl border border-white/15">
-              <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider mr-1 hidden sm:inline">Share:</span>
+            <div className="flex items-center gap-2 bg-[#13161B]/90 backdrop-blur-sm px-3 py-2 rounded-2xl border border-white/[0.07]">
+              <span className="text-xs text-[#6C7572] mr-1 hidden sm:inline">Share:</span>
               <button
+                type="button"
                 onClick={handleCopyLink}
-                title="Copy Link"
-                className="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white transition-all cursor-pointer"
+                title="Copy link"
+                className="w-9 h-9 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.07] flex items-center justify-center text-[#9BA3A0] hover:text-[#F2F4F3] transition-colors cursor-pointer"
               >
-                {copiedLink ? <Check size={14} className="text-green-400" /> : <Copy size={14} />}
+                {copiedLink ? <Check size={14} className="text-[#6EC1A5]" /> : <Copy size={14} />}
               </button>
               <a
                 href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Share on LinkedIn"
-                className="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[#0077b5] transition-all"
+                className="w-9 h-9 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.07] flex items-center justify-center text-[#9BA3A0] hover:text-[#F2F4F3] transition-colors"
               >
                 <Linkedin size={14} />
               </a>
@@ -1037,7 +1051,7 @@ export function BlogPost() {
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Share on X"
-                className="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white transition-all"
+                className="w-9 h-9 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.07] flex items-center justify-center text-[#9BA3A0] hover:text-[#F2F4F3] transition-colors"
               >
                 <Twitter size={14} />
               </a>
@@ -1046,84 +1060,81 @@ export function BlogPost() {
         </div>
       </header>
 
-      {/* Main Content Area (Article + Sticky Sidebar) */}
-      <div className="relative z-20 max-w-7xl mx-auto px-6 pt-12 pb-24">
-        {/* Article Layout Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-7xl relative">
+      {/* Main Content Area */}
+      <div className="relative z-10 max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-16 pt-12 pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 relative">
           
-          {/* Main Article Content (8 columns) */}
+          {/* Article Body (8 columns) */}
           <article className="lg:col-span-8 min-w-0">
             {renderMarkdownContent(post.content)}
 
-            {/* Post Tags */}
+            {/* Topics */}
             {post.tags && post.tags.length > 0 && (
-              <div className="mt-12 pt-8 border-t border-white/10 flex flex-wrap items-center gap-2">
-                <span className="text-xs font-mono text-zinc-500 uppercase tracking-wider mr-2">Topics:</span>
+              <div className="mt-12 pt-8 border-t border-white/[0.06] flex flex-wrap items-center gap-2">
+                <span className="text-xs text-[#6C7572] mr-2">Topics:</span>
                 {post.tags.map((tag, tIdx) => (
                   <span 
                     key={tIdx} 
-                    className="text-xs font-mono text-zinc-300 bg-white/5 border border-white/10 px-3 py-1 rounded-full hover:border-[#FF5500]/50 hover:text-[#FF5500] transition-colors"
+                    className="text-xs text-[#9BA3A0] bg-[#13161B] border border-white/[0.07] px-3 py-1 rounded-full"
                   >
-                    #{cleanPlainText(tag)}
+                    {cleanPlainText(tag)}
                   </span>
                 ))}
               </div>
             )}
 
-            {/* Author Attribution Card */}
-            <div className="mt-12 p-8 rounded-3xl border border-white/10 bg-black/40 backdrop-blur-xl relative overflow-hidden">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-                {post.author?.avatar ? (
+            {/* Author Card */}
+            <div className="mt-12 p-7 sm:p-8 rounded-2xl border border-white/[0.07] bg-[#13161B]">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                {hasCustomAvatar(post.author?.avatar) ? (
                   <img 
-                    src={post.author.avatar} 
-                    alt={post.author.name} 
-                    className="w-20 h-20 rounded-2xl object-cover border border-[#FF5500]/40 shrink-0 shadow-lg" 
+                    src={post.author!.avatar} 
+                    alt={post.author!.name} 
+                    className="w-16 h-16 rounded-full object-cover border border-[#6EC1A5]/30 shrink-0" 
                   />
                 ) : (
-                  <div className="w-20 h-20 rounded-2xl bg-white/10 flex items-center justify-center text-[#FF5500] shrink-0">
-                    <User size={32} />
+                  <div className="w-16 h-16 rounded-full bg-[#6EC1A5]/15 border border-[#6EC1A5]/30 flex items-center justify-center text-lg font-medium text-[#6EC1A5] shrink-0">
+                    {getAuthorInitials(post.author?.name)}
                   </div>
                 )}
                 <div>
-                  <div className="text-[10px] font-mono text-[#FF5500] uppercase tracking-widest mb-1 font-bold">Author Bio</div>
-                  <h4 className="text-xl font-display font-bold text-white mb-2">{post.author?.name}</h4>
-                  <p className="text-sm text-zinc-400 leading-relaxed mb-4">
-                    Architect at AIMLPartner, engineering sovereign enterprise AI systems, private VPC model deployments, and autonomous workflow pods from our Bedminster, NJ engineering facility.
+                  <div className="text-xs font-medium uppercase tracking-[0.12em] text-[#6EC1A5] mb-1">Written by</div>
+                  <h4 className="text-xl font-medium text-[#F2F4F3] mb-1.5">{post.author?.name || 'AIML Partner'}</h4>
+                  <p className="text-sm text-[#9BA3A0] leading-relaxed mb-4">
+                    Part of the AIML Partner team in Bedminster, NJ—building practical websites, AI automations, dental systems, launch videos, and social content.
                   </p>
-                  <a 
-                    href="/#book-call" 
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF5500] hover:text-orange-400 transition-colors uppercase tracking-wider"
+                  <Link 
+                    to="/#intake" 
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6EC1A5] hover:text-[#82D0B6] transition-colors"
                   >
-                    <span>Connect with the Engineering Pod</span>
+                    <span>Book a free 30-minute call</span>
                     <ArrowUpRight size={14} />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
           </article>
 
-          {/* Sidebar (4 columns) - Sticks till the end of the article */}
+          {/* Sticky Sidebar (4 columns) */}
           <aside className="lg:col-span-4 relative">
             <div className="sticky top-24 max-h-[calc(100vh-7rem)] flex flex-col">
-              <div className="bg-[#0A0A0C]/90 border border-white/10 backdrop-blur-2xl p-5 sm:p-6 rounded-3xl shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex flex-col max-h-[calc(100vh-7rem)]">
-                {/* Table of Contents Header */}
+              <div className="bg-[#13161B] border border-white/[0.07] p-6 rounded-2xl flex flex-col max-h-[calc(100vh-7rem)]">
                 {headings.length > 0 && (
-                  <div className="flex items-center justify-between text-xs font-mono font-bold uppercase tracking-widest text-[#FF5500] mb-3 shrink-0">
+                  <div className="flex items-center justify-between text-xs font-medium uppercase tracking-[0.12em] text-[#6EC1A5] mb-3 shrink-0">
                     <div className="flex items-center gap-2">
                       <Layers size={14} />
-                      <span>Table of Contents</span>
+                      <span>On this page</span>
                     </div>
-                    <span className="text-[10px] text-zinc-500 font-mono font-normal">
+                    <span className="text-[11px] text-[#6C7572] font-normal lowercase">
                       {headings.length} sections
                     </span>
                   </div>
                 )}
 
-                {/* Auto-scrolling Table of Contents List */}
                 {headings.length > 0 && (
                   <nav 
                     ref={tocNavRef}
-                    className="space-y-1 overflow-y-auto pr-1.5 mb-4 max-h-[340px] xl:max-h-[420px] shrink [scrollbar-width:thin] [scrollbar-color:#3f3f46_transparent] [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:bg-zinc-700 [&::-webkit-scrollbar-thumb]:rounded-full scroll-smooth"
+                    className="space-y-1 overflow-y-auto pr-1.5 mb-5 max-h-[320px] xl:max-h-[400px] shrink scroll-smooth"
                   >
                     {headings.map((h, hIdx) => {
                       const isActive = activeHeadingId === h.id;
@@ -1140,14 +1151,14 @@ export function BlogPost() {
                               setActiveHeadingId(h.id);
                             }
                           }}
-                          className={`block text-xs transition-all leading-relaxed py-1.5 px-2.5 rounded-lg ${
+                          className={`block text-xs transition-colors leading-relaxed py-1.5 px-2.5 rounded-lg ${
                             h.level === 3 ? 'ml-3 pl-2.5 text-[11px]' : 'font-medium'
                           } ${
                             isActive 
-                              ? 'text-[#FF5500] font-bold bg-[#FF5500]/10 border-l-2 border-[#FF5500] shadow-[inset_0_0_12px_rgba(255,85,0,0.05)]' 
+                              ? 'text-[#6EC1A5] bg-[#6EC1A5]/10 border-l-2 border-[#6EC1A5]' 
                               : h.level === 3 
-                                ? 'text-zinc-400 hover:text-zinc-200' 
-                                : 'text-zinc-300 hover:text-white hover:bg-white/5'
+                                ? 'text-[#6C7572] hover:text-[#D7DDD9]' 
+                                : 'text-[#9BA3A0] hover:text-[#F2F4F3] hover:bg-white/[0.04]'
                           }`}
                         >
                           <span className="line-clamp-2">{h.text}</span>
@@ -1157,30 +1168,28 @@ export function BlogPost() {
                   </nav>
                 )}
 
-                {/* Conversion Widget - Always Visible at bottom */}
-                <div className={`shrink-0 ${headings.length > 0 ? 'pt-4 border-t border-white/10' : ''}`}>
-                  <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-widest mb-1.5 font-bold">
-                    <ShieldCheck size={14} className="text-[#FF5500]" />
-                    <span>Private AI Architecture</span>
+                <div className={`shrink-0 ${headings.length > 0 ? 'pt-5 border-t border-white/[0.06]' : ''}`}>
+                  <div className="text-xs font-medium uppercase tracking-[0.12em] text-[#6EC1A5] mb-1.5">
+                    Work with us
                   </div>
-                  <h4 className="text-base font-display font-bold text-white mb-1 leading-snug">
-                    Deploy Sovereign AI in 14 Days
+                  <h4 className="text-base font-medium text-[#F2F4F3] mb-1.5 leading-snug">
+                    Want help building this?
                   </h4>
-                  <p className="text-xs text-zinc-400 leading-relaxed mb-3.5">
-                    Zero multi-tenant SaaS leakages. Full VPC containment & dedicated engineering pods.
+                  <p className="text-xs sm:text-sm text-[#9BA3A0] leading-relaxed mb-4">
+                    Book a free 30-minute call and get a plain-English plan with a fixed price.
                   </p>
                   <div className="flex flex-col gap-2">
-                    <a
-                      href="/#book-call"
-                      className="w-full text-center bg-[#FF5500] hover:bg-[#FF6611] text-black font-bold text-xs py-2.5 px-4 rounded-xl transition-all shadow-[0_0_20px_rgba(255,85,0,0.3)] hover:scale-[1.01] cursor-pointer"
-                    >
-                      Schedule 15-Min Discovery
-                    </a>
                     <Link
-                      to="/analyzer"
-                      className="w-full text-center bg-white/5 hover:bg-white/10 text-white font-medium text-xs py-2 px-4 rounded-xl border border-white/10 transition-all cursor-pointer"
+                      to="/#intake"
+                      className="w-full text-center bg-[#6EC1A5] hover:bg-[#82D0B6] text-[#0B0E0D] font-medium text-xs sm:text-sm py-2.5 px-4 rounded-full transition-colors cursor-pointer"
                     >
-                      Run AI Readiness Audit
+                      Book a free call
+                    </Link>
+                    <Link
+                      to="/services"
+                      className="w-full text-center bg-[#181C22] hover:bg-[#1E232B] text-[#F2F4F3] font-medium text-xs sm:text-sm py-2.5 px-4 rounded-full border border-white/[0.08] transition-colors cursor-pointer"
+                    >
+                      See our 5 services
                     </Link>
                   </div>
                 </div>
@@ -1189,82 +1198,92 @@ export function BlogPost() {
           </aside>
         </div>
 
-        {/* Global Bottom Conversion Banner */}
-        <section className="mt-24 p-10 sm:p-14 rounded-3xl border border-white/10 bg-gradient-to-br from-black/80 via-black to-[#FF5500]/10 backdrop-blur-2xl relative overflow-hidden">
-          <div className="absolute -right-20 -bottom-20 w-96 h-96 bg-[#FF5500]/10 rounded-full blur-[100px] pointer-events-none" />
-          <div className="relative z-10 max-w-3xl">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#FF5500] bg-[#FF5500]/10 px-3 py-1.5 rounded-full border border-[#FF5500]/20 font-bold inline-block mb-4">
-              Next Steps For Your Organization
+        {/* Bottom Conversion Banner */}
+        <section className="mt-20 p-8 sm:p-12 rounded-2xl border border-white/[0.07] bg-[#13161B]">
+          <div className="max-w-3xl">
+            <span className="text-xs font-medium uppercase tracking-[0.14em] text-[#6EC1A5] block mb-3">
+              Next step
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-4">
-              Stop debating roadmaps. Build working private AI in weeks.
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-medium text-[#F2F4F3] tracking-[-0.025em] leading-[1.12] mb-4">
+              Ready to build something simple and useful?
             </h2>
-            <p className="text-zinc-300 text-sm sm:text-base leading-relaxed mb-8 font-medium">
-              We eliminate manual corporate drag, train localized models on your confidential schemas, and deploy production pipelines in 14-day execution sprints.
+            <p className="text-[#9BA3A0] text-sm sm:text-base leading-[1.6] mb-7">
+              Tell us what takes too much time or what you want to launch—we&apos;ll give you a clear plan and a fixed price.
             </p>
             <div className="flex flex-wrap items-center gap-4">
-              <a
-                href="/#book-call"
-                className="inline-flex items-center gap-2 bg-[#FF5500] hover:bg-orange-600 text-black font-bold text-sm px-6 py-3.5 rounded-full transition-all shadow-[0_0_25px_rgba(255,85,0,0.4)] cursor-pointer"
+              <Link
+                to="/#intake"
+                className="inline-flex items-center gap-2 bg-[#6EC1A5] hover:bg-[#82D0B6] text-[#0B0E0D] font-medium text-sm px-6 py-3 rounded-full transition-colors"
               >
-                <span>Book Architecture Call</span>
+                <span>Book a free call</span>
                 <ArrowUpRight size={16} />
-              </a>
+              </Link>
               <Link
                 to="/blog"
-                className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white font-medium text-sm px-6 py-3.5 rounded-full border border-white/10 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 bg-[#181C22] hover:bg-[#1E232B] text-[#F2F4F3] font-medium text-sm px-6 py-3 rounded-full border border-white/[0.08] transition-colors"
               >
                 <ArrowLeft size={16} />
-                <span>Explore All Articles</span>
+                <span>All articles</span>
               </Link>
             </div>
           </div>
         </section>
 
-        {/* Related Articles Grid */}
+        {/* Related Articles */}
         {relatedPosts.length > 0 && (
-          <section className="mt-24">
+          <section className="mt-20">
             <div className="flex items-center justify-between mb-8">
               <div>
-                <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-white tracking-tight">
-                  Recommended Insights
+                <h3 className="text-2xl sm:text-3xl font-medium text-[#F2F4F3] tracking-tight">
+                  More articles
                 </h3>
-                <p className="text-xs text-zinc-400 font-mono mt-1">More engineering frameworks & strategic case studies</p>
+                <p className="text-sm text-[#6C7572] mt-1">Further reading from the AIML Partner team</p>
               </div>
-              <Link to="/blog" className="text-xs font-mono font-bold text-[#FF5500] hover:underline flex items-center gap-1">
+              <Link to="/blog" className="text-sm font-medium text-[#6EC1A5] hover:text-[#82D0B6] flex items-center gap-1 transition-colors">
                 <span>View all</span>
                 <ChevronRight size={14} />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {relatedPosts.map((rel, idx) => (
                 <Link
                   key={idx}
                   to={`/blog/${rel.slug}`}
-                  className="group relative overflow-hidden p-6 border border-white/10 bg-black/40 backdrop-blur-xl rounded-3xl hover:border-[#FF5500]/50 transition-all duration-500 hover:shadow-[0_0_30px_rgba(255,85,0,0.15)] flex flex-col justify-between"
+                  className="group p-6 border border-white/[0.06] bg-[#13161B] hover:bg-[#181C22] rounded-2xl hover:border-[#6EC1A5]/30 transition-colors duration-200 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="relative h-44 rounded-2xl overflow-hidden mb-5 border border-white/10">
-                      <img 
-                        src={rel.coverImage || '/blog_saturn_bg.jpg'} 
-                        alt={rel.title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
-                      />
-                      <div className="absolute top-3 left-3 text-[10px] font-mono text-[#FF5500] bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full font-bold uppercase border border-[#FF5500]/30">
+                    <div className="relative h-44 rounded-xl overflow-hidden mb-5 border border-white/[0.06] bg-[#181C22]">
+                      {hasRealCover(rel.coverImage) ? (
+                        <img 
+                          src={rel.coverImage} 
+                          alt={rel.title}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" 
+                        />
+                      ) : (
+                        <div className="w-full h-full p-5 flex flex-col justify-between bg-[#181C22]">
+                          <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#6EC1A5]">
+                            {rel.category}
+                          </span>
+                          <span className="text-sm font-medium text-[#D7DDD9] line-clamp-2">
+                            {cleanPlainText(rel.title)}
+                          </span>
+                        </div>
+                      )}
+                      <div className="absolute top-3 left-3 text-[11px] font-medium text-[#6EC1A5] bg-[#0D0F12]/85 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/10">
                         {rel.category}
                       </div>
                     </div>
-                    <h4 className="font-display text-lg font-bold text-white group-hover:text-[#FF5500] transition-colors leading-snug mb-2 line-clamp-2">
+                    <h4 className="text-lg font-medium text-[#F2F4F3] group-hover:text-[#6EC1A5] transition-colors leading-snug mb-2 line-clamp-2">
                       {cleanPlainText(rel.title)}
                     </h4>
-                    <p className="text-xs text-zinc-400 line-clamp-2 leading-relaxed">
+                    <p className="text-sm text-[#9BA3A0] line-clamp-2 leading-relaxed">
                       {cleanPlainText(rel.excerpt)}
                     </p>
                   </div>
-                  <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-500 font-mono">
+                  <div className="pt-4 mt-4 border-t border-white/[0.06] flex items-center justify-between text-xs text-[#6C7572]">
                     <span>{rel.readTime}</span>
-                    <span className="text-[#FF5500] flex items-center gap-1 font-bold">
+                    <span className="text-[#6EC1A5] flex items-center gap-1 font-medium">
                       Read <ArrowUpRight size={12} />
                     </span>
                   </div>

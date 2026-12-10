@@ -41,9 +41,11 @@ export function Products() {
                 className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#13161B] hover:bg-[#181C22] border border-white/[0.08] hover:border-[#6EC1A5]/35 text-sm text-[#F2F4F3] transition-colors"
               >
                 <img
-                  src={venture.logo}
+                  src={venture.pillLogo || venture.logo}
                   alt={venture.logoAlt}
-                  className="h-5 w-auto max-w-[24px] object-contain rounded"
+                  className={`h-5 w-auto max-w-[24px] object-contain rounded ${
+                    venture.id === 'brandtopost' ? 'border border-white/10' : ''
+                  }`}
                 />
                 <span>{venture.name}</span>
               </a>
