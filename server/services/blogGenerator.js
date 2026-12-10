@@ -108,6 +108,33 @@ export function selectCuratedCoverImage(category = '', industry = '') {
 }
 
 /**
+ * Validates that an article is completely generated and not severed mid-sentence.
+ */
+export function validateArticleCompleteness(parsed) {
+  if (!parsed || typeof parsed !== 'object') {
+    return { valid: false, reason: 'Parsed output is empty or not an object' };
+  }
+  if (parsed._isTruncated) {
+    return { valid: false, reason: 'JSON stream was cut off before closing' };
+  }
+  const content = parsed.content;
+  if (!content || typeof content !== 'string') {
+    return { valid: false, reason: 'Article content is empty' };
+  }
+  const trimmed = content.trim();
+  const wordCount = trimmed.split(/\s+/).filter(Boolean).length;
+  if (wordCount < 700) {
+    return { valid: false, reason: `Article word count too low (${wordCount} words, minimum 700)` };
+  }
+  // Must end with legitimate sentence closure or closed markdown block
+  const validTerminalRegex = /[\.\!\?\"\']\s*$|```\s*$|\*\*\s*$/;
+  if (!validTerminalRegex.test(trimmed)) {
+    return { valid: false, reason: `Article ends mid-sentence without terminal punctuation: "${trimmed.slice(-30)}"` };
+  }
+  return { valid: true, wordCount };
+}
+
+/**
  * Generates an authoritative, highly optimized enterprise blog post.
  * 
  * @param {Object} options
@@ -210,40 +237,74 @@ CRITICAL FORMATTING & SYNTAX RULES:
 - Ensure all braces and brackets are properly closed.`;
 
   const startTime = Date.now();
-  const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
-    contents: prompt,
-    config: {
-      responseMimeType: 'application/json',
-      maxOutputTokens: 8192,
-      responseSchema: {
-        type: 'OBJECT',
-        properties: {
-          title: { type: 'STRING' },
-          slug: { type: 'STRING' },
-          excerpt: { type: 'STRING' },
-          category: { type: 'STRING' },
-          industry: { type: 'STRING' },
-          readTime: { type: 'STRING' },
-          content: { type: 'STRING' },
-          seo: {
+  let parsed = null;
+  let lastError = null;
+
+  // Execute generation with up to 2 attempts to guarantee 100% complete output
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      console.log(`[BlogGenerator] Generation attempt ${attempt}/2 for "${niche}"...`);
+      const response = await ai.models.generateContent({
+        model: 'gemini-2.5-flash',
+        contents: prompt,
+        config: {
+          responseMimeType: 'application/json',
+          maxOutputTokens: 16384,
+          thinkingConfig: {
+            thinkingBudget: 1024
+          },
+          responseSchema: {
             type: 'OBJECT',
             properties: {
-              metaTitle: { type: 'STRING' },
-              metaDescription: { type: 'STRING' },
-              keywords: { type: 'ARRAY', items: { type: 'STRING' } }
+              title: { type: 'STRING' },
+              slug: { type: 'STRING' },
+              excerpt: { type: 'STRING' },
+              category: { type: 'STRING' },
+              industry: { type: 'STRING' },
+              readTime: { type: 'STRING' },
+              content: { type: 'STRING' },
+              seo: {
+                type: 'OBJECT',
+                properties: {
+                  metaTitle: { type: 'STRING' },
+                  metaDescription: { type: 'STRING' },
+                  keywords: { type: 'ARRAY', items: { type: 'STRING' } }
+                },
+                required: ['metaTitle', 'metaDescription', 'keywords']
+              },
+              tags: { type: 'ARRAY', items: { type: 'STRING' } }
             },
-            required: ['metaTitle', 'metaDescription', 'keywords']
+            required: ['title', 'slug', 'excerpt', 'category', 'industry', 'readTime', 'content', 'seo', 'tags']
           },
-          tags: { type: 'ARRAY', items: { type: 'STRING' } }
-        },
-        required: ['title', 'slug', 'excerpt', 'category', 'industry', 'readTime', 'content', 'seo', 'tags']
-      },
-      temperature: 0.7
-    }
-  });
+          temperature: 0.65
+        }
+      });
 
-  const parsed = parseGeminiJson(response.text);
+      const candidate = response.candidates?.[0];
+      const finishReason = candidate?.finishReason;
+      if (finishReason && finishReason !== 'STOP') {
+        console.warn(`[BlogGenerator] Attempt ${attempt} finishReason was ${finishReason}`);
+      }
+
+      const tempParsed = parseGeminiJson(response.text);
+      const validation = validateArticleCompleteness(tempParsed);
+
+      if (!validation.valid) {
+        throw new Error(`Completeness check failed: ${validation.reason}`);
+      }
+
+      console.log(`[BlogGenerator] Generation verified complete (${validation.wordCount} words, finishReason: ${finishReason || 'STOP'}).`);
+      parsed = tempParsed;
+      break;
+    } catch (err) {
+      console.warn(`[BlogGenerator] Attempt ${attempt} failed:`, err.message);
+      lastError = err;
+    }
+  }
+
+  if (!parsed) {
+    throw new Error(`Blog generation failed after 2 attempts: ${lastError?.message || 'Incomplete output'}`);
+  }
 
   // Helper to sanitize plain text fields: strip any stray markdown stars
   const cleanStr = (str) => typeof str === 'string' ? str.replace(/\*\*/g, '').replace(/\*/g, '').trim() : str;

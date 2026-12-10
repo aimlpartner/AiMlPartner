@@ -1,242 +1,218 @@
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
-import { USIntakeCTA } from '../components/us/USIntakeCTA';
+import { Check } from 'lucide-react';
 import { SEO } from '../components/SEO';
+import { PillButton } from '../components/ui/PillButton';
+import { USIntakeCTA } from '../components/us/USIntakeCTA';
 
 export function Pricing() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const tiers = [
+  const scrollToIntake = (e: React.MouseEvent<HTMLElement>) => {
+    e.preventDefault();
+    document.getElementById('intake')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const plans = [
     {
-      kicker: "Phase 1 · Discovery Sprint",
-      title: "Audit & Proof of Concept",
-      price: "Fixed Flat Fee",
-      subtitle: "Before you commit to a massive project, we find the exact bottlenecks costing you money and build a small working test version so you can see the AI work with your own eyes.",
-      highlight: "Delivered in 14 Days",
-      deliverables: [
-        "Deep-dive audit into your manual tasks to find exactly where you are bleeding time and money",
-        "A fully functional mini-version of the AI tool built just for your team to test out",
-        "A crystal clear blueprint showing exactly how much the full build will cost and how much it will save you",
-        "Data privacy check to ensure your sensitive business info never leaks to the public"
+      label: 'Step 1',
+      title: 'Free Discovery Call',
+      price: 'Free · 30 min',
+      description:
+        'A quick, honest conversation about what you want to fix, build, or launch. You leave with clear ideas and a written plan.',
+      items: [
+        '30-minute video call directly with our team',
+        'Plain-English breakdown of what makes sense first',
+        'Exact fixed quote and timeline before you decide',
+        'Zero obligation and zero hard sales pitch',
       ],
-      ctaText: "Book Your Discovery Sprint",
-      isHero: false
+      cta: 'Book free call',
+      featured: false,
     },
     {
-      kicker: "Phase 2 · Production Build",
-      title: "Full System Build & Launch",
-      price: "Billed per 2-Week Sprint",
-      subtitle: "Once you approve the prototype, we build the full automation system and hardwire it directly into your company's existing tools (like your email, CRM, or spreadsheets).",
-      highlight: "Pay As You Go",
-      deliverables: [
-        "Fully automated AI agents that do your manual data entry, customer follow-ups, or reporting",
-        "Connects seamlessly into the tools you already use (Salesforce, HubSpot, Slack, Excel, etc.)",
-        "Your data stays 100% private and secure on your own cloud servers (no 3rd-party snooping)",
-        "You own all the code forever. No ongoing software licenses, no vendor lock-in.",
-        "We train your team on how to use it, and we monitor it 24/7 to ensure it runs smoothly."
+      label: 'Most Popular',
+      title: 'Fixed-Price Project',
+      price: 'Flat Project Fee',
+      description:
+        'For websites, dental & healthcare systems, AI automations, or product launch videos. One agreed price, delivered fast.',
+      items: [
+        'Clear fixed scope—never hourly billing surprises',
+        'Weekly working previews so you see real progress',
+        'Built in your own accounts—you own 100% of everything',
+        '30 days of free tweaks and support after launch',
       ],
-      ctaText: "Start Your Custom Build",
-      isHero: true
-    }
+      cta: 'Get a project quote',
+      featured: true,
+    },
+    {
+      label: 'Ongoing · Optional',
+      title: 'Social, Video & Support',
+      price: 'Simple Monthly Plan',
+      description:
+        'Keep your brand visible every week with founder posts, Instagram graphics, fresh product clips, and continuous automation care.',
+      items: [
+        'Weekly LinkedIn & X founder posts in your voice',
+        'Custom Instagram posts, carousels, and short clips',
+        'Five-minute weekly review before anything publishes',
+        'Month-to-month—pause or cancel anytime',
+      ],
+      cta: 'Discuss monthly support',
+      featured: false,
+    },
   ];
 
-  const realities = [
+  const comparisons = [
     {
-      title: "Hiring In-House",
-      cost: "$200,000+ / year per engineer",
-      timeline: "3 to 6 months to hire",
-      reality: "Expensive salaries, high recruiting fees, and long hiring delays before anyone writes a single line of code."
+      title: 'Hiring Full-Time',
+      cost: '$150K+ / year per person',
+      timeline: '3–6 months to hire',
+      reality:
+        'You have to recruit separate people for engineering, web design, video, and social—and wait months before anything ships.',
     },
     {
-      title: "Big Consulting Agencies",
-      cost: "$25,000+ / month retainers",
-      timeline: "4 to 6 months of meetings",
-      reality: "You pay junior analysts to make 200-page slide decks instead of actually building working software for you."
+      title: 'Traditional Agencies',
+      cost: 'Long retainers & hourly bills',
+      timeline: 'Months of slide decks',
+      reality:
+        'You get passed to junior account managers, sit through weekly status meetings, and still wait forever for simple updates.',
     },
     {
-      title: "Working With Us",
-      cost: "Flat fee per 2-week sprint",
-      timeline: "Working software in 14 days",
-      reality: "You pay a predictable flat fee per sprint. Senior engineers build and launch real AI tools directly into your systems. You own all the code forever."
-    }
+      title: 'AIML Partner',
+      cost: 'Clear fixed price per scope',
+      timeline: '2–4 weeks to launch',
+      reality:
+        'One senior team handles your systems, website, launch video, and social content at an agreed price—and you own everything.',
+    },
   ];
 
   return (
-    <div className="min-h-screen bg-black text-white pt-36 sm:pt-44 pb-28 relative overflow-hidden font-sans selection:bg-[#FF5500] selection:text-black">
-      <SEO 
-        title="Pricing & Sprints" 
-        description="Clear, predictable pricing. No hourly billing surprises. We charge a flat fee per 2-week sprint to build your custom AI automation systems."
+    <div className="min-h-screen bg-[#0D0F12] text-[#F2F4F3] font-sans selection:bg-[#6EC1A5] selection:text-[#0B0E0D]">
+      <SEO
+        title="Pricing | Clear Fixed-Price Projects"
+        description="Simple, transparent pricing with no hourly billing surprises. Start with a free 30-minute call and get a clear fixed price before work begins."
         url="https://aimlpartner.com/pricing"
       />
-      {/* Majestic Saturn Hero Backdrop */}
-      <div className="absolute top-0 inset-x-0 h-[720px] sm:h-[800px] lg:h-[860px] overflow-hidden pointer-events-none z-0">
-        <img
-          src="/saturn_pricing_hero.jpg"
-          alt="Planet Saturn and Golden Rings"
-          className="w-full h-full object-cover object-center lg:object-left opacity-85 brightness-105 contrast-110 filter saturate-[1.05]"
-        />
-        {/* Top Edge Fade for Navbar Readability */}
-        <div className="absolute top-0 inset-x-0 h-36 bg-gradient-to-b from-black via-black/50 to-transparent" />
 
-        {/* Ambient Ring Glow */}
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-[#FF5500]/12 rounded-full blur-[160px] pointer-events-none" />
-
-        {/* Soft Radial Scrim for Clean Center Typographic Contrast */}
-        <div className="absolute inset-0 bg-radial from-black/35 via-black/65 to-black/90 pointer-events-none" />
-
-        {/* Seamless Bottom Gradient Fade into Pricing Cards */}
-        <div className="absolute bottom-0 inset-x-0 h-44 bg-gradient-to-t from-black via-black/85 to-transparent pointer-events-none" />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 md:px-16 relative z-10 w-full">
-        
-        {/* ======================================================================= */}
-        {/* 1. HERO: SIMPLE, PLAIN-ENGLISH PRICING */}
-        {/* ======================================================================= */}
-        <div className="max-w-4xl mx-auto text-center flex flex-col items-center mb-24">
-          <span className="text-xs font-display uppercase tracking-widest text-[#FF5500] font-bold mb-4 block">
-            Simple, Fixed Pricing
-          </span>
-
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[3.35rem] font-black tracking-tight text-white leading-[1.12] max-w-5xl mx-auto mb-6">
-            Clear, predictable pricing. <br className="hidden md:inline" />
-            <span className="text-[#FF5500]">No hourly billing surprises.</span>
+      {/* Hero */}
+      <section className="pt-36 pb-20 lg:pt-44 lg:pb-24 px-6 sm:px-10 lg:px-16 bg-[#0D0F12]">
+        <div className="max-w-[820px] mx-auto text-center flex flex-col items-center">
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#6EC1A5] mb-5">
+            Pricing
+          </p>
+          <h1 className="text-[2.4rem] sm:text-[3.5rem] lg:text-[4.25rem] font-medium tracking-[-0.03em] leading-[1.06] text-[#F2F4F3] mb-6">
+            Simple, clear pricing.
           </h1>
-
-          <p className="text-zinc-300 text-base sm:text-lg font-sans leading-relaxed max-w-2xl mx-auto">
-            We charge a flat fee per 2-week sprint. You know exactly what you're paying and exactly what you're getting. No 50-page slide decks: just working AI tools that save you time and money.
+          <p className="text-base sm:text-lg lg:text-[1.175rem] text-[#9BA3A0] max-w-[600px] leading-[1.6]">
+            No hourly billing surprises and no confusing retainers. We agree on a plain-English scope and a flat price before any work starts.
           </p>
         </div>
+      </section>
 
-        {/* ======================================================================= */}
-        {/* 2. THE 2 SIMPLE ENGAGEMENT OPTIONS */}
-        {/* ======================================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 mb-32">
-          {tiers.map((tier, idx) => (
+      {/* 3-Column Pricing Grid (Matches 3 cards to 3 columns cleanly) */}
+      <section className="pb-24 lg:pb-32 px-6 sm:px-10 lg:px-16 bg-[#0D0F12]">
+        <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          {plans.map((plan) => (
             <div
-              key={idx}
-              className={`pt-10 border-t flex flex-col justify-between ${
-                tier.isHero
-                  ? 'border-[#FF5500]/80'
-                  : 'border-zinc-800'
+              key={plan.title}
+              className={`rounded-2xl p-8 flex flex-col justify-between border ${
+                plan.featured
+                  ? 'bg-[#181C22] border-[#6EC1A5]/35'
+                  : 'bg-[#13161B] border-white/[0.06]'
               }`}
             >
               <div>
-                {/* Header */}
-                <div className="flex items-center justify-between mb-4">
-                  <span className={`font-mono text-xs uppercase tracking-widest font-bold ${
-                    tier.isHero ? 'text-[#FF5500]' : 'text-zinc-500'
-                  }`}>
-                    {tier.kicker}
-                  </span>
-                  <span className="px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 font-mono text-[11px] text-zinc-300 font-semibold">
-                    {tier.highlight}
+                <div className="flex items-center justify-between gap-3 mb-5">
+                  <span
+                    className={`text-xs font-medium uppercase tracking-[0.12em] ${
+                      plan.featured ? 'text-[#6EC1A5]' : 'text-[#6C7572]'
+                    }`}
+                  >
+                    {plan.label}
                   </span>
                 </div>
 
-                <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
-                  {tier.title}
+                <h2 className="text-2xl font-medium tracking-[-0.02em] text-[#F2F4F3] mb-1">
+                  {plan.title}
                 </h2>
-                
-                <div className="mb-4">
-                  <span className="text-xl sm:text-2xl font-bold text-white">
-                    {tier.price}
-                  </span>
+                <div className="text-lg font-medium text-[#6EC1A5] mb-4">
+                  {plan.price}
                 </div>
 
-                <p className="font-sans text-sm sm:text-base text-zinc-400 leading-relaxed mb-8">
-                  {tier.subtitle}
+                <p className="text-sm sm:text-[15px] text-[#9BA3A0] leading-[1.6] mb-7">
+                  {plan.description}
                 </p>
 
-                {/* Deliverables */}
-                <div className="space-y-3.5 pt-6 border-t border-zinc-900/80 mb-10">
-                  <p className="font-mono text-[11px] text-zinc-500 uppercase tracking-wider font-semibold">
-                    WHAT YOU GET
-                  </p>
-                  {tier.deliverables.map((item, dIdx) => (
-                    <div key={dIdx} className="flex items-start gap-3 text-sm text-zinc-300">
-                      <span className={`mt-1.5 h-1.5 w-1.5 rounded-full shrink-0 ${
-                        tier.isHero ? 'bg-[#FF5500]' : 'bg-zinc-500'
-                      }`} />
+                <ul className="space-y-3 pt-6 border-t border-white/[0.06] mb-8">
+                  {plan.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-[#D7DDD9]">
+                      <span className="w-5 h-5 rounded-full bg-[#6EC1A5]/15 text-[#6EC1A5] flex items-center justify-center shrink-0 mt-0.5">
+                        <Check size={12} />
+                      </span>
                       <span className="leading-relaxed">{item}</span>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
 
-              {/* Action Button */}
-              <div className="pt-6 border-t border-zinc-900/80">
-                <button
-                  type="button"
-                  onClick={() => document.getElementById('intake')?.scrollIntoView({ behavior: 'smooth' })}
-                  className={`w-full py-4 rounded-full font-display font-extrabold text-xs uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer ${
-                    tier.isHero
-                      ? 'bg-[#FF5500] hover:bg-[#FF6E26] text-black shadow-us-pop hover:scale-[1.02] active:scale-98'
-                      : 'bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 hover:border-zinc-700'
-                  }`}
-                >
-                  <span>{tier.ctaText}</span>
-                  <ArrowUpRight size={15} />
-                </button>
+              <div className="pt-2">
+                <PillButton
+                  label={plan.cta}
+                  variant={plan.featured ? 'primary' : 'secondary'}
+                  size="md"
+                  onClick={scrollToIntake}
+                  className="w-full"
+                />
               </div>
             </div>
           ))}
         </div>
+      </section>
 
-        {/* ======================================================================= */}
-        {/* 3. COMPARISON: TRADITIONAL VS. AIML PARTNER */}
-        {/* ======================================================================= */}
-        <div className="mb-32">
-          <div className="max-w-3xl mb-12">
-            <span className="font-mono text-xs text-[#FF5500] uppercase tracking-widest font-bold block mb-3">
-              // HONEST COMPARISON
-            </span>
-            <h3 className="font-display text-3xl sm:text-5xl font-black text-white tracking-tight leading-[1.08]">
-              Why traditional ways to build AI don't work.
-            </h3>
+      {/* Honest Comparison */}
+      <section className="py-24 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#13161B]">
+        <div className="max-w-[1280px] mx-auto">
+          <div className="max-w-2xl mx-auto text-center mb-14">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#6EC1A5] mb-3">
+              Comparison
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.025em] text-[#F2F4F3]">
+              How working with us compares.
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            {realities.map((item, rIdx) => (
-              <div key={rIdx} className="pt-6 border-t border-zinc-900 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-xs text-[#FF5500] font-bold">
-                      0{rIdx + 1}
-                    </span>
-                    <span className="font-mono text-xs text-zinc-400 font-semibold">
-                      {item.cost}
-                    </span>
-                  </div>
-
-                  <h4 className="font-display text-xl font-bold text-white tracking-tight mb-2">
-                    {item.title}
-                  </h4>
-
-                  <p className="font-mono text-xs text-zinc-500 mb-4">
-                    Timeline: {item.timeline}
-                  </p>
-
-                  <p className="font-sans text-sm text-zinc-400 leading-relaxed">
-                    {item.reality}
-                  </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {comparisons.map((item, idx) => (
+              <div
+                key={item.title}
+                className={`rounded-2xl p-7 sm:p-8 border ${
+                  idx === 2
+                    ? 'bg-[#181C22] border-[#6EC1A5]/30'
+                    : 'bg-[#181C22]/70 border-white/[0.06]'
+                }`}
+              >
+                <div className="text-xs font-medium uppercase tracking-[0.12em] text-[#6C7572] mb-2">
+                  0{idx + 1}
                 </div>
+                <h3 className="text-xl font-medium text-[#F2F4F3] mb-3">
+                  {item.title}
+                </h3>
+                <div className="text-sm font-medium text-[#6EC1A5] mb-1">
+                  {item.cost}
+                </div>
+                <div className="text-xs text-[#6C7572] mb-5">
+                  Timeline: {item.timeline}
+                </div>
+                <p className="text-sm sm:text-[15px] text-[#9BA3A0] leading-[1.6]">
+                  {item.reality}
+                </p>
               </div>
             ))}
           </div>
         </div>
+      </section>
 
-        {/* ======================================================================= */}
-        {/* 4. DIRECT INTAKE & SCHEDULING WIDGET */}
-        {/* ======================================================================= */}
-        <div id="intake" className="pt-24 border-t border-zinc-900">
-          <USIntakeCTA source="Pricing Page" />
-        </div>
-
-      </div>
+      <USIntakeCTA source="Pricing Page" />
     </div>
   );
 }

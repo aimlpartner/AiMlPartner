@@ -1,13 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-surface: #FDFDFC;
+  /* Deep Charcoal + Brand Sage/Emerald Design Tokens */
+  --color-canvas: #0D0F12;
+  --color-surface: #13161B;
+  --color-card: #181C22;
+  --color-card-hover: #1E232B;
+  --color-footer: #090B0E;
+  --color-sage: #6EC1A5;
+  --color-sage-hover: #82D0B6;
+  --color-sage-soft: rgba(110, 193, 165, 0.10);
+  --color-fg: #F2F4F3;
+  --color-fg-muted: #9BA3A0;
+  --color-fg-subtle: #6C7572;
+
   --color-surface-alt: #F4F4F2;
   --color-surface-dark: #0A0A0A;
   --color-surface-glass: rgba(255, 255, 255, 0.85);
@@ -29,17 +41,17 @@
   --color-ink-light: #555554;
   --color-ink-lighter: #999998;
 
-  /* US STRICT 2-COLOR DESIGN SYSTEM: Pure Black (#000000) + Blaze Orange (#FF5500) */
-  --color-us-bg: #000000;
-  --color-us-card: #09090B;
-  --color-us-card-subtle: #121215;
-  --color-us-border: #1F1F23;
-  --color-us-border-hover: #3F3F46;
-  --color-us-pop: #FF5500;
-  --color-us-pop-hover: #FF6E26;
-  --color-us-pop-glow: rgba(255, 85, 0, 0.28);
-  --color-us-muted: #A1A1AA;
-  --color-us-dim: #71717A;
+  /* Legacy tokens kept for secondary untouched pages */
+  --color-us-bg: #0D0F12;
+  --color-us-card: #181C22;
+  --color-us-card-subtle: #13161B;
+  --color-us-border: rgba(255, 255, 255, 0.07);
+  --color-us-border-hover: rgba(110, 193, 165, 0.30);
+  --color-us-pop: #6EC1A5;
+  --color-us-pop-hover: #82D0B6;
+  --color-us-pop-glow: rgba(110, 193, 165, 0.20);
+  --color-us-muted: #9BA3A0;
+  --color-us-dim: #6C7572;
 
   --background-image-architectural-grid: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23111110' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   --background-image-us-grid: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40 L40 40 L40 0' fill='none' stroke='%2327272A' stroke-width='0.6' stroke-opacity='0.25'/%3E%3C/svg%3E");
@@ -91,7 +103,7 @@
 }
 
 /* ========================================================================= */
-/* CUSTOM ARCHITECTURAL DARK SCROLLBAR (MATCHING TENEX / AESOP THEME) */
+/* CUSTOM MATTE CHARCOAL SCROLLBAR                                           */
 /* ========================================================================= */
 ::-webkit-scrollbar {
   width: 8px;
@@ -99,19 +111,18 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: #0D0F12;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272A;
+  background: #2A3038;
   border-radius: 9999px;
-  border: 2px solid #000000;
+  border: 2px solid #0D0F12;
   transition: all 0.3s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #FF5500;
-  box-shadow: 0 0 10px rgba(255, 85, 0, 0.6);
+  background: #6EC1A5;
 }
 
 ::-webkit-scrollbar-button {
@@ -122,7 +133,7 @@
 
 html {
   scrollbar-width: thin;
-  scrollbar-color: #27272A #000000;
+  scrollbar-color: #2A3038 #0D0F12;
 }
 
 @layer utilities {
@@ -252,6 +263,57 @@ html {
   }
   .bg-us-grid {
     background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40 L40 40 L40 0' fill='none' stroke='%2327272A' stroke-width='0.6' stroke-opacity='0.25'/%3E%3C/svg%3E");
+  }
+
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+
+  /* Pure-CSS LeftClick-style Pill CTA roll & arrow slide micro-interaction */
+  .pill-cta-label-wrap {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    line-height: 1.2;
+  }
+  .pill-cta-label-primary,
+  .pill-cta-label-secondary {
+    display: block;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pill-cta-label-secondary {
+    position: absolute;
+    left: 0;
+    top: 100%;
+  }
+  .pill-cta:hover .pill-cta-label-primary {
+    transform: translateY(-100%);
+  }
+  .pill-cta:hover .pill-cta-label-secondary {
+    transform: translateY(-100%);
+  }
+
+  .pill-cta-arrow-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .pill-cta-arrow-primary,
+  .pill-cta-arrow-secondary {
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pill-cta-arrow-secondary {
+    position: absolute;
+    transform: translate(-150%, 150%);
+  }
+  .pill-cta:hover .pill-cta-arrow-primary {
+    transform: translate(150%, -150%);
+  }
+  .pill-cta:hover .pill-cta-arrow-secondary {
+    transform: translate(0, 0);
   }
 
   /* Gemini-style glowing animated search bar border */

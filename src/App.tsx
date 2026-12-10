@@ -40,10 +40,7 @@ const Products = lazy(() => import('./pages/Products').then((module) => ({ defau
 
 // Services Hub & Specialized Subpages
 const Services = lazy(() => import('./pages/Services').then((module) => ({ default: module.Services })));
-const OperationsAutomation = lazy(() => import('./pages/services/OperationsAutomation').then((module) => ({ default: module.OperationsAutomation })));
-const SalesAI = lazy(() => import('./pages/services/SalesAI').then((module) => ({ default: module.SalesAI })));
-const CustomerAgents = lazy(() => import('./pages/services/CustomerAgents').then((module) => ({ default: module.CustomerAgents })));
-const CustomEngineering = lazy(() => import('./pages/services/CustomEngineering').then((module) => ({ default: module.CustomEngineering })));
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail').then((module) => ({ default: module.ServiceDetail })));
 const WhatWeAutomate = lazy(() => import('./pages/WhatWeAutomate').then((module) => ({ default: module.WhatWeAutomate })));
 const SMBSolutionDetail = lazy(() => import('./pages/SMBSolutionDetail').then((module) => ({ default: module.SMBSolutionDetail })));
 
@@ -75,30 +72,31 @@ export default function App() {
 
   return (
     <div className={`min-h-screen overflow-x-clip font-sans flex flex-col justify-between ${
-      isUS ? 'bg-black text-white selection:bg-[#FF5500] selection:text-black' : isIN ? 'bg-black text-white' : 'bg-gradient-to-br from-slate-50 to-sky-50/30 text-slate-900'
+      isIN
+        ? 'bg-black text-white'
+        : 'bg-[#0D0F12] text-[#F2F4F3] selection:bg-[#6EC1A5] selection:text-[#0B0E0D]'
     }`}>
       <Navbar />
       
       <main className="flex-1 w-full">
         <ErrorBoundary key={pathname}>
-          <Suspense fallback={<div className="min-h-screen bg-black" />}>
+          <Suspense fallback={<div className="min-h-screen bg-[#0D0F12]" />}>
             <Routes>
-              {/* Flagship US-Market Landing Page (Default & /us) */}
+              {/* Flagship Landing Page (Default & /us) */}
               <Route path="/" element={<HomeUS />} />
               <Route path="/us" element={<HomeUS />} />
 
               {/* Preserved Indian-Market Landing Page (/in) */}
               <Route path="/in" element={<HomeIN />} />
 
-              {/* Services Hub & Persona Subpages */}
+              {/* Services Hub & Service Detail Pages */}
               <Route path="/services" element={<Services />} />
-              <Route path="/services/operations-automation" element={<OperationsAutomation />} />
-              <Route path="/services/sales-ai" element={<SalesAI />} />
-              <Route path="/services/customer-agents" element={<CustomerAgents />} />
-              <Route path="/services/custom-engineering" element={<CustomEngineering />} />
+              <Route path="/services/:slug" element={<ServiceDetail />} />
               <Route path="/low-code-pods" element={<Services />} />
 
-              {/* Deep Tools & Shared Enterprise Pages */}
+              {/* Work / Ventures & Core Pages */}
+              <Route path="/work" element={<Products />} />
+              <Route path="/products" element={<Products />} />
               <Route path="/about" element={<AboutUs />} />
               <Route path="/about-us" element={<AboutUs />} />
               <Route path="/team" element={<AboutUs />} />

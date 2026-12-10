@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Calendar as CalendarIcon, Clock, User, Mail, Building, CheckCircle2, Loader2, ArrowUpRight, ArrowRight, Shield, Zap, Lock } from 'lucide-react';
+import { Calendar as CalendarIcon, User, Mail, Building, CheckCircle2, Loader2, ArrowRight, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 interface USIntakeCTAProps {
@@ -7,31 +7,44 @@ interface USIntakeCTAProps {
   onSuccess?: (details: { name: string; email: string; company: string; date: string; time: string; scope: string }) => void;
 }
 
-export function USIntakeCTA({ source = 'US Flagship Landing Page', onSuccess }: USIntakeCTAProps) {
+const SCOPES = [
+  'Dental & Healthcare',
+  'AI Automations',
+  'Web Design & Development',
+  'Product Launch Video',
+  'Social Media Handling',
+  "Not sure yet — let's figure it out",
+];
+
+const TIME_SLOTS = [
+  '09:00 AM', '09:30 AM', '10:00 AM', '10:30 AM',
+  '11:00 AM', '11:30 AM', '12:00 PM', '12:30 PM',
+  '01:00 PM', '01:30 PM', '02:00 PM', '02:30 PM',
+  '03:00 PM', '03:30 PM', '04:00 PM', '04:30 PM',
+];
+
+export function USIntakeCTA({ source = 'Website', onSuccess }: USIntakeCTAProps) {
   const [step, setStep] = useState<1 | 2 | 3 | 'success'>(1);
   const [selectedDate, setSelectedDate] = useState<string>('');
   const [selectedTime, setSelectedTime] = useState<string>('');
-  const [selectedScope, setSelectedScope] = useState<string>('Dedicated AI Engineering Pod');
+  const [selectedScope, setSelectedScope] = useState<string>('AI Automations');
   const [formData, setFormData] = useState({ name: '', email: '', company: '', details: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
 
-  // Month navigation state
   const [currentMonth, setCurrentMonth] = useState(new Date());
 
-  // Generate all valid booking dates for the entire viewed month
   const bookingDates = useMemo(() => {
     const year = currentMonth.getFullYear();
     const month = currentMonth.getMonth();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
-    
+
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
     const dates = [];
     for (let i = 1; i <= daysInMonth; i++) {
       const d = new Date(year, month, i);
-      // Skip Sundays (0) and past dates
       if (d.getDay() !== 0 && d > today) {
         dates.push(d);
       }
@@ -62,20 +75,13 @@ export function USIntakeCTA({ source = 'US Flagship Landing Page', onSuccess }: 
     return currentMonth.getFullYear() === today.getFullYear() && currentMonth.getMonth() === today.getMonth();
   }, [currentMonth]);
 
-  const TIME_SLOTS = [
-    "09:00 AM", "09:30 AM", "10:00 AM", "10:30 AM",
-    "11:00 AM", "11:30 AM", "12:00 PM", "12:30 PM",
-    "01:00 PM", "01:30 PM", "02:00 PM", "02:30 PM",
-    "03:00 PM", "03:30 PM", "04:00 PM", "04:30 PM"
-  ];
-
   const formatDateValue = (date: Date) => {
     return date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
   };
 
   const handleNextToTime = () => {
     if (!selectedDate) {
-      setError('Please select a date first.');
+      setError('Please pick a date first.');
       return;
     }
     setError('');
@@ -84,7 +90,7 @@ export function USIntakeCTA({ source = 'US Flagship Landing Page', onSuccess }: 
 
   const handleNextToDetails = () => {
     if (!selectedTime) {
-      setError('Please select a time slot first.');
+      setError('Please pick a time slot first.');
       return;
     }
     setError('');
@@ -104,7 +110,7 @@ export function USIntakeCTA({ source = 'US Flagship Landing Page', onSuccess }: 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim() || !formData.company.trim()) {
-      setError('Please fill in all required fields.');
+      setError('Please fill in your name, email, and business name.');
       return;
     }
     setError('');
@@ -124,12 +130,12 @@ export function USIntakeCTA({ source = 'US Flagship Landing Page', onSuccess }: 
           details: formData.details.trim(),
           selectedDate,
           selectedTime,
-          source
-        })
+          source,
+        }),
       });
 
       if (!response.ok) {
-        throw new Error('Failed to submit booking.');
+        throw new Error('Could not save your booking right now. Please try again or email info@aimlpartner.com.');
       }
 
       setStep('success');
@@ -140,193 +146,162 @@ export function USIntakeCTA({ source = 'US Flagship Landing Page', onSuccess }: 
           company: formData.company.trim(),
           date: selectedDate,
           time: selectedTime,
-          scope: selectedScope
+          scope: selectedScope,
         });
       }
     } catch (err: any) {
       console.error('[Booking Submit Error]:', err);
-      setStep('success');
+      setError(err?.message || 'Could not submit booking. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const SCOPES = [
-    'Dedicated AI Engineering Pod',
-    'Enterprise AI Audit & Roadmap',
-    'Custom Agentic Pipeline',
-    'Fine-Tuning & Private VPC Cloud'
-  ];
-
   return (
-    <section id="intake" className="py-36 px-6 md:px-16 bg-black text-white relative select-none overflow-hidden">
-      
-      {/* Dynamic Ambient Background Illumination */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-[#FF5500]/6 rounded-full blur-[260px] pointer-events-none -z-10" />
+    <section
+      id="intake"
+      className="py-24 lg:py-32 px-6 sm:px-10 lg:px-16 bg-[#0D0F12] text-[#F2F4F3] border-t border-white/[0.06] relative overflow-hidden"
+    >
+      {/* Subtle forest ambient glow */}
+      <div
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full blur-[180px] pointer-events-none"
+        style={{ background: 'rgba(45, 95, 73, 0.14)' }}
+      />
 
-      <div className="max-w-7xl mx-auto">
-        
-        {/* ========================================================================= */}
-        {/* SECTION MANIFESTO (TOP) */}
-        {/* ========================================================================= */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-24 pb-12 border-b border-zinc-900 gap-10">
-          <div className="max-w-3xl">
-            <p className="text-xs uppercase tracking-[0.25em] text-[#FF5500] font-medium mb-4">
-              Direct Technical Partner Access
-            </p>
-            <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.02]">
-              Let's build your <span className="text-[#FF5500]">automation.</span>
-            </h2>
-          </div>
-          <p className="font-sans text-sm sm:text-base text-zinc-400 max-w-md leading-relaxed">
-            Select a date and 30-minute window for a free discovery call. We'll map your bottlenecks and show you exactly what we can automate.
-          </p>
-        </div>
-
-        {/* ========================================================================= */}
-        {/* DIRECT TIME-BOOKING */}
-        {/* ========================================================================= */}
+      <div className="max-w-[1280px] mx-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          
-          {/* Left Column: Direct Conviction & Guarantees (Spans 5 cols) */}
-          <div className="lg:col-span-5 flex flex-col justify-between space-y-10">
-            <div>
-              <span className="font-mono text-xs text-[#FF5500] font-bold uppercase tracking-widest block mb-3">
-                // PARTNER COMMITMENT
-              </span>
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight leading-snug mb-4">
-                Engineered for your business. Deployed in 14 days.
-              </h3>
-              <p className="font-sans text-sm text-zinc-400 leading-relaxed">
-                We work directly with founders and business owners. This 30-minute discovery call is 100% free with zero obligation.
+          {/* Left Column: Plain-English Promise */}
+          <div className="lg:col-span-5 space-y-8">
+            <div className="space-y-4">
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#6EC1A5]">
+                Book a call
+              </p>
+              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-medium tracking-[-0.025em] leading-[1.08] text-[#F2F4F3]">
+                Book a free 30-minute call.
+              </h2>
+              <p className="text-base sm:text-lg text-[#9BA3A0] leading-[1.6]">
+                Tell us what you want to fix, build, or launch. We&apos;ll walk through your options in plain English and share a clear plan and fixed price—no obligation.
               </p>
             </div>
 
-            {/* 3 Executive Guarantees */}
-            <div className="space-y-4 pt-6 border-t border-zinc-900">
-              <div className="flex items-start gap-3.5">
-                <div className="p-1 rounded-full bg-[#FF5500]/10 border border-[#FF5500]/30 mt-0.5 shrink-0">
-                  <Shield size={14} className="text-[#FF5500]" />
+            <div className="space-y-4 pt-6 border-t border-white/[0.06]">
+              {[
+                {
+                  title: 'Free 30-minute conversation',
+                  desc: 'Zero sales pressure. You leave with clear ideas even if we do not work together.',
+                },
+                {
+                  title: 'Talk directly with the builders',
+                  desc: 'You speak with the people who actually design, write, and build your project.',
+                },
+                {
+                  title: 'Clear fixed pricing upfront',
+                  desc: 'We send a flat price and timeline before anything begins—no surprise hourly bills.',
+                },
+              ].map((item) => (
+                <div key={item.title} className="flex items-start gap-3">
+                  <span className="w-5 h-5 rounded-full bg-[#6EC1A5]/15 text-[#6EC1A5] flex items-center justify-center shrink-0 mt-0.5">
+                    <Check size={12} />
+                  </span>
+                  <div>
+                    <div className="text-sm font-medium text-[#F2F4F3]">{item.title}</div>
+                    <div className="text-sm text-[#9BA3A0] leading-relaxed">{item.desc}</div>
+                  </div>
                 </div>
-                <div>
-                  <span className="font-mono text-xs font-bold text-white block">Strict Mutual NDA First</span>
-                  <span className="font-sans text-xs text-zinc-400">Zero data retention agreements across all model tiers.</span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5">
-                <div className="p-1 rounded-full bg-[#FF5500]/10 border border-[#FF5500]/30 mt-0.5 shrink-0">
-                  <Zap size={14} className="text-[#FF5500]" />
-                </div>
-                <div>
-                  <span className="font-mono text-xs font-bold text-white block">4-Hour Executive SLA</span>
-                  <span className="font-sans text-xs text-zinc-400">Direct reply from an applied AI engineering lead.</span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5">
-                <div className="p-1 rounded-full bg-[#FF5500]/10 border border-[#FF5500]/30 mt-0.5 shrink-0">
-                  <Lock size={14} className="text-[#FF5500]" />
-                </div>
-                <div>
-                  <span className="font-mono text-xs font-bold text-white block">100% Client IP Custody</span>
-                  <span className="font-sans text-xs text-zinc-400">All weights, code, and graphs deployed in your private cloud.</span>
-                </div>
-              </div>
+              ))}
             </div>
 
-            {/* Direct Line */}
-            <div className="p-6 rounded-2xl bg-zinc-950 border border-zinc-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-xs">
-              <span className="text-zinc-500 uppercase tracking-wider shrink-0">Direct Desk:</span>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:justify-end">
-                <a href="mailto:info@aimlpartner.com" className="text-[#FF5500] hover:underline font-bold transition-colors">
-                  info@aimlpartner.com ↗
-                </a>
-                <span className="text-zinc-700 hidden sm:inline">•</span>
-                <a href="mailto:porwaldeepak22@gmail.com" className="text-zinc-300 hover:text-[#FF5500] hover:underline font-medium transition-colors">
-                  porwaldeepak22@gmail.com ↗
-                </a>
-              </div>
+            <div className="p-5 rounded-2xl bg-[#13161B] border border-white/[0.06] flex flex-wrap items-center justify-between gap-3 text-sm">
+              <span className="text-[#6C7572]">Prefer email?</span>
+              <a
+                href="mailto:info@aimlpartner.com"
+                className="text-[#6EC1A5] hover:text-[#82D0B6] font-medium transition-colors"
+              >
+                info@aimlpartner.com
+              </a>
             </div>
           </div>
 
-          {/* Right Column: Multi-Step Interactive Time Booking Salon (FULL MONTH, ZERO SCROLLBAR) */}
-          <div className="lg:col-span-7 p-8 sm:p-12 rounded-3xl bg-zinc-950/90 border border-zinc-850 backdrop-blur-2xl shadow-[0_25px_80px_rgba(0,0,0,0.85)] relative overflow-hidden">
-            
-            {/* Top Step Progress Bar */}
+          {/* Right Column: 3-Step Interactive Booking Card */}
+          <div className="lg:col-span-7 p-6 sm:p-10 rounded-2xl bg-[#161A20] border border-white/[0.08] relative overflow-hidden">
             {step !== 'success' && (
-              <div className="h-1 w-full bg-zinc-900 absolute top-0 left-0">
+              <div className="h-1 w-full bg-white/[0.05] absolute top-0 left-0">
                 <motion.div
-                  className="h-full bg-[#FF5500] shadow-[0_0_10px_#FF5500]"
+                  className="h-full bg-[#6EC1A5]"
                   initial={{ width: '33.3%' }}
                   animate={{
-                    width: step === 1 ? '33.3%' : step === 2 ? '66.6%' : '100%'
+                    width: step === 1 ? '33.3%' : step === 2 ? '66.6%' : '100%',
                   }}
-                  transition={{ duration: 0.3 }}
+                  transition={{ duration: 0.25 }}
                 />
               </div>
             )}
 
             {error && (
-              <p className="text-rose-400 text-xs font-mono bg-rose-950/30 border border-rose-900/50 rounded-xl px-4 py-2.5 mb-6">
+              <p className="text-rose-300 text-xs sm:text-sm bg-rose-950/40 border border-rose-500/30 rounded-xl px-4 py-2.5 mb-6">
                 {error}
               </p>
             )}
 
             <AnimatePresence mode="wait">
-              
-              {/* ================================================================= */}
-              {/* STEP 1: FULL MONTH DATE SELECTION (ZERO SCROLLBAR, FULL MONTH GRID) */}
-              {/* ================================================================= */}
+              {/* STEP 1: DATE SELECTION */}
               {step === 1 && (
                 <motion.div
                   key="step1"
-                  initial={{ opacity: 0, x: 20 }}
+                  initial={{ opacity: 0, x: 12 }}
                   animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.3 }}
+                  exit={{ opacity: 0, x: -12 }}
+                  transition={{ duration: 0.22 }}
                   className="space-y-6"
                 >
                   <div>
-                    <span className="text-[10px] font-mono text-[#FF5500] tracking-widest uppercase font-bold block mb-1">
-                      STEP 01 OF 03 // DISCOVERY DATE
+                    <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#6EC1A5] block mb-1.5">
+                      Step 1 of 3 · Pick a day
                     </span>
-                    <h3 className="text-2xl font-bold font-display text-white tracking-tight">
-                      Select Consultation Date
+                    <h3 className="text-2xl font-medium text-[#F2F4F3] tracking-tight">
+                      Choose a date
                     </h3>
-                    <p className="text-xs text-zinc-400 leading-relaxed font-sans mt-1">
-                      Choose an executive discovery date with our founding engineering leads.
+                    <p className="text-sm text-[#9BA3A0] mt-1">
+                      Select any available weekday or Saturday for a 30-minute call.
                     </p>
                   </div>
 
-                  {/* Month Switcher Header */}
-                  <div className="flex items-center justify-between bg-zinc-900/80 border border-zinc-800 rounded-2xl px-4 py-3">
+                  {/* Month Switcher */}
+                  <div className="flex items-center justify-between bg-[#13161B] border border-white/[0.06] rounded-xl px-4 py-2.5">
                     <div className="flex items-center gap-2">
-                      <CalendarIcon size={16} className="text-[#FF5500]" />
-                      <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">{monthHeader}</span>
+                      <CalendarIcon size={16} className="text-[#6EC1A5]" />
+                      <span className="text-sm font-medium text-[#F2F4F3]">{monthHeader}</span>
                     </div>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1">
                       <button
                         type="button"
                         onClick={handlePrevMonth}
                         disabled={isPrevMonthDisabled}
+                        aria-label="Previous month"
                         className={`p-2 rounded-lg transition-colors ${
-                          isPrevMonthDisabled ? 'text-zinc-700 cursor-not-allowed' : 'text-zinc-400 hover:text-white hover:bg-zinc-800 cursor-pointer'
+                          isPrevMonthDisabled
+                            ? 'text-[#3A414A] cursor-not-allowed'
+                            : 'text-[#9BA3A0] hover:text-[#F2F4F3] hover:bg-white/[0.05] cursor-pointer'
                         }`}
                       >
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <polyline points="15 18 9 12 15 6" />
+                        </svg>
                       </button>
                       <button
                         type="button"
                         onClick={handleNextMonth}
-                        className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
+                        aria-label="Next month"
+                        className="p-2 rounded-lg text-[#9BA3A0] hover:text-[#F2F4F3] hover:bg-white/[0.05] transition-colors cursor-pointer"
                       >
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <polyline points="9 18 15 12 9 6" />
+                        </svg>
                       </button>
                     </div>
                   </div>
 
-                  {/* Full Month Calendar Grid (7 columns: Mon to Sat + Sun, fits all 30/31 days naturally) */}
+                  {/* Date Grid */}
                   <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
                     {bookingDates.map((date) => {
                       const dateStr = formatDateValue(date);
@@ -341,15 +316,15 @@ export function USIntakeCTA({ source = 'US Flagship Landing Page', onSuccess }: 
                           }}
                           className={`flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border transition-all cursor-pointer ${
                             isSelected
-                              ? 'bg-[#FF5500] border-[#FF5500] text-black font-bold shadow-us-pop scale-102'
-                              : 'bg-black border-zinc-850 text-zinc-300 hover:border-zinc-700 hover:text-white'
+                              ? 'bg-[#6EC1A5] border-[#6EC1A5] text-[#0B0E0D] font-medium'
+                              : 'bg-[#13161B] border-white/[0.06] text-[#9BA3A0] hover:border-white/20 hover:text-[#F2F4F3]'
                           }`}
                         >
-                          <span className={`text-[8px] font-mono uppercase tracking-wider ${isSelected ? 'text-black/80 font-bold' : 'text-zinc-500'}`}>
+                          <span className={`text-[10px] uppercase ${isSelected ? 'text-[#0B0E0D]/80' : 'text-[#6C7572]'}`}>
                             {date.toLocaleDateString('en-US', { weekday: 'short' })}
                           </span>
-                          <span className="text-base font-extrabold my-0.5">{date.getDate()}</span>
-                          <span className={`text-[8px] font-mono uppercase tracking-wider ${isSelected ? 'text-black/80 font-bold' : 'text-zinc-500'}`}>
+                          <span className="text-base font-medium my-0.5">{date.getDate()}</span>
+                          <span className={`text-[10px] uppercase ${isSelected ? 'text-[#0B0E0D]/80' : 'text-[#6C7572]'}`}>
                             {date.toLocaleDateString('en-US', { month: 'short' })}
                           </span>
                         </button>
@@ -357,50 +332,46 @@ export function USIntakeCTA({ source = 'US Flagship Landing Page', onSuccess }: 
                     })}
                   </div>
 
-                  {/* Next Step Button */}
                   <button
                     type="button"
                     onClick={handleNextToTime}
-                    className="w-full py-4 rounded-full bg-[#FF5500] hover:bg-[#FF6E26] text-black font-display font-extrabold text-xs uppercase tracking-widest transition-all duration-300 shadow-us-pop hover:scale-102 flex items-center justify-center gap-2 cursor-pointer mt-4"
+                    className="w-full py-3.5 rounded-full bg-[#6EC1A5] hover:bg-[#82D0B6] text-[#0B0E0D] font-medium text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <span>Next: Select Time Window</span>
+                    <span>Next: Pick a time</span>
                     <ArrowRight size={15} />
                   </button>
                 </motion.div>
               )}
 
-              {/* ================================================================= */}
-              {/* STEP 2: TIME SLOT SELECTION (ZERO SCROLLBAR) */}
-              {/* ================================================================= */}
+              {/* STEP 2: TIME SELECTION */}
               {step === 2 && (
                 <motion.div
                   key="step2"
-                  initial={{ opacity: 0, x: 20 }}
+                  initial={{ opacity: 0, x: 12 }}
                   animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.3 }}
+                  exit={{ opacity: 0, x: -12 }}
+                  transition={{ duration: 0.22 }}
                   className="space-y-6"
                 >
                   <div>
                     <button
                       type="button"
                       onClick={handleBackToDates}
-                      className="text-xs font-mono text-zinc-500 hover:text-[#FF5500] transition-colors uppercase tracking-widest mb-3 cursor-pointer"
+                      className="text-xs text-[#6C7572] hover:text-[#6EC1A5] transition-colors mb-3 cursor-pointer"
                     >
-                      ← Back to Date Selection
+                      ← Back to dates
                     </button>
-                    <span className="text-[10px] font-mono text-[#FF5500] tracking-widest uppercase font-bold block mb-1">
-                      STEP 02 OF 03 // 30-MIN WINDOW
+                    <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#6EC1A5] block mb-1.5">
+                      Step 2 of 3 · Pick a time
                     </span>
-                    <h3 className="text-2xl font-bold font-display text-white tracking-tight">
-                      Select Time Slot
+                    <h3 className="text-2xl font-medium text-[#F2F4F3] tracking-tight">
+                      Choose a 30-minute slot
                     </h3>
-                    <p className="text-xs text-zinc-400 leading-relaxed font-sans mt-1">
-                      Date: <b className="text-white">{selectedDate}</b>. Choose a dedicated 30-minute briefing window.
+                    <p className="text-sm text-[#9BA3A0] mt-1">
+                      Selected date: <span className="text-[#F2F4F3] font-medium">{selectedDate}</span>
                     </p>
                   </div>
 
-                  {/* Time Slot Grid (Clean 4x4, ZERO SCROLLBAR) */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                     {TIME_SLOTS.map((time) => {
                       const isSelected = selectedTime === time;
@@ -412,10 +383,10 @@ export function USIntakeCTA({ source = 'US Flagship Landing Page', onSuccess }: 
                             setSelectedTime(time);
                             setError('');
                           }}
-                          className={`py-3 px-2 rounded-xl border text-center text-xs font-mono transition-all cursor-pointer ${
+                          className={`py-3 px-2 rounded-xl border text-center text-xs sm:text-sm transition-all cursor-pointer ${
                             isSelected
-                              ? 'bg-[#FF5500] border-[#FF5500] text-black font-bold shadow-us-pop'
-                              : 'bg-black border-zinc-850 text-zinc-300 hover:border-zinc-700 hover:text-white'
+                              ? 'bg-[#6EC1A5] border-[#6EC1A5] text-[#0B0E0D] font-medium'
+                              : 'bg-[#13161B] border-white/[0.06] text-[#9BA3A0] hover:border-white/20 hover:text-[#F2F4F3]'
                           }`}
                         >
                           {time}
@@ -424,57 +395,54 @@ export function USIntakeCTA({ source = 'US Flagship Landing Page', onSuccess }: 
                     })}
                   </div>
 
-                  <p className="text-[10px] text-zinc-500 font-mono text-center">
-                    🕒 Time slots are displayed in your local device timezone.
+                  <p className="text-xs text-[#6C7572] text-center">
+                    Times are shown in your local timezone.
                   </p>
 
-                  {/* Next Step Button */}
                   <button
                     type="button"
                     onClick={handleNextToDetails}
-                    className="w-full py-4 rounded-full bg-[#FF5500] hover:bg-[#FF6E26] text-black font-display font-extrabold text-xs uppercase tracking-widest transition-all duration-300 shadow-us-pop hover:scale-102 flex items-center justify-center gap-2 cursor-pointer mt-4"
+                    className="w-full py-3.5 rounded-full bg-[#6EC1A5] hover:bg-[#82D0B6] text-[#0B0E0D] font-medium text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <span>Next: Executive Information</span>
+                    <span>Next: Your details</span>
                     <ArrowRight size={15} />
                   </button>
                 </motion.div>
               )}
 
-              {/* ================================================================= */}
-              {/* STEP 3: CONTACT & SCOPE DETAILS */}
-              {/* ================================================================= */}
+              {/* STEP 3: CONTACT & TOPIC */}
               {step === 3 && (
                 <motion.div
                   key="step3"
-                  initial={{ opacity: 0, x: 20 }}
+                  initial={{ opacity: 0, x: 12 }}
                   animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.3 }}
+                  exit={{ opacity: 0, x: -12 }}
+                  transition={{ duration: 0.22 }}
                   className="space-y-6"
                 >
                   <div>
                     <button
                       type="button"
                       onClick={handleBackToTime}
-                      className="text-xs font-mono text-zinc-500 hover:text-[#FF5500] transition-colors uppercase tracking-widest mb-3 cursor-pointer"
+                      className="text-xs text-[#6C7572] hover:text-[#6EC1A5] transition-colors mb-3 cursor-pointer"
                     >
-                      ← Back to Time Slots
+                      ← Back to time slots
                     </button>
-                    <span className="text-[10px] font-mono text-[#FF5500] tracking-widest uppercase font-bold block mb-1">
-                      STEP 03 OF 03 // EXECUTIVE BRIEFING INFO
+                    <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#6EC1A5] block mb-1.5">
+                      Step 3 of 3 · Confirm details
                     </span>
-                    <h3 className="text-2xl font-bold font-display text-white tracking-tight">
-                      Confirm Discovery Details
+                    <h3 className="text-2xl font-medium text-[#F2F4F3] tracking-tight">
+                      Tell us about your project
                     </h3>
-                    <p className="text-xs text-zinc-400 leading-relaxed font-sans mt-1">
-                      Selected Slot: <b className="text-white">{selectedDate}</b> at <b className="text-[#FF5500]">{selectedTime}</b>.
+                    <p className="text-sm text-[#9BA3A0] mt-1">
+                      <span className="text-[#F2F4F3] font-medium">{selectedDate}</span> at{' '}
+                      <span className="text-[#6EC1A5] font-medium">{selectedTime}</span>
                     </p>
                   </div>
 
-                  {/* Scope Selector */}
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-widest text-zinc-400 mb-2 font-bold">
-                      Deployment Objective
+                    <label className="block text-xs font-medium text-[#9BA3A0] mb-2">
+                      What would you like help with?
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {SCOPES.map((svc) => (
@@ -482,10 +450,10 @@ export function USIntakeCTA({ source = 'US Flagship Landing Page', onSuccess }: 
                           type="button"
                           key={svc}
                           onClick={() => setSelectedScope(svc)}
-                          className={`p-2.5 rounded-xl font-mono text-[11px] text-left transition-all cursor-pointer ${
+                          className={`px-3.5 py-2.5 rounded-xl text-xs text-left transition-all cursor-pointer border ${
                             selectedScope === svc
-                              ? 'bg-[#FF5500] text-black font-bold shadow-us-pop'
-                              : 'bg-black border border-zinc-800 text-zinc-400 hover:text-white'
+                              ? 'bg-[#6EC1A5] border-[#6EC1A5] text-[#0B0E0D] font-medium'
+                              : 'bg-[#13161B] border-white/[0.06] text-[#9BA3A0] hover:text-[#F2F4F3] hover:border-white/20'
                           }`}
                         >
                           {svc}
@@ -494,68 +462,68 @@ export function USIntakeCTA({ source = 'US Flagship Landing Page', onSuccess }: 
                     </div>
                   </div>
 
-                  <form onSubmit={handleSubmit} className="space-y-4">
+                  <form onSubmit={handleSubmit} className="space-y-3.5">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div className="relative">
-                        <User className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" size={15} />
+                        <User className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6C7572]" size={15} />
                         <input
                           type="text"
                           required
-                          placeholder="Your Name *"
+                          placeholder="Your name *"
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          className="w-full pl-11 pr-4 py-3 rounded-xl bg-black border border-zinc-800 text-white placeholder-zinc-600 text-sm font-sans focus:outline-none focus:border-[#FF5500] focus:ring-1 focus:ring-[#FF5500] transition-all"
+                          className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#13161B] border border-white/[0.08] text-[#F2F4F3] placeholder-[#6C7572] text-sm focus:outline-none focus:border-[#6EC1A5] transition-colors"
                         />
                       </div>
                       <div className="relative">
-                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" size={15} />
+                        <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6C7572]" size={15} />
                         <input
                           type="email"
                           required
-                          placeholder="Work Email *"
+                          placeholder="Email address *"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="w-full pl-11 pr-4 py-3 rounded-xl bg-black border border-zinc-800 text-white placeholder-zinc-600 text-sm font-sans focus:outline-none focus:border-[#FF5500] focus:ring-1 focus:ring-[#FF5500] transition-all"
+                          className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#13161B] border border-white/[0.08] text-[#F2F4F3] placeholder-[#6C7572] text-sm focus:outline-none focus:border-[#6EC1A5] transition-colors"
                         />
                       </div>
                     </div>
 
                     <div className="relative">
-                      <Building className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" size={15} />
+                      <Building className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6C7572]" size={15} />
                       <input
                         type="text"
                         required
-                        placeholder="Company Name & Website *"
+                        placeholder="Business or clinic name *"
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                        className="w-full pl-11 pr-4 py-3 rounded-xl bg-black border border-zinc-800 text-white placeholder-zinc-600 text-sm font-sans focus:outline-none focus:border-[#FF5500] focus:ring-1 focus:ring-[#FF5500] transition-all"
+                        className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#13161B] border border-white/[0.08] text-[#F2F4F3] placeholder-[#6C7572] text-sm focus:outline-none focus:border-[#6EC1A5] transition-colors"
                       />
                     </div>
 
                     <div>
                       <textarea
                         rows={2}
-                        placeholder="Brief context on your AI bottleneck or stack (optional)..."
+                        placeholder="Anything helpful to know before we chat (optional)..."
                         value={formData.details}
                         onChange={(e) => setFormData({ ...formData, details: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-black border border-zinc-800 text-white placeholder-zinc-600 text-sm font-sans focus:outline-none focus:border-[#FF5500] focus:ring-1 focus:ring-[#FF5500] transition-all resize-none"
+                        className="w-full px-4 py-3 rounded-xl bg-[#13161B] border border-white/[0.08] text-[#F2F4F3] placeholder-[#6C7572] text-sm focus:outline-none focus:border-[#6EC1A5] transition-colors resize-none"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-4 rounded-full bg-[#FF5500] hover:bg-[#FF6E26] text-black font-display font-extrabold text-xs uppercase tracking-widest transition-all duration-300 shadow-us-pop hover:scale-102 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2"
+                      className="w-full py-3.5 rounded-full bg-[#6EC1A5] hover:bg-[#82D0B6] text-[#0B0E0D] font-medium text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                     >
                       {isSubmitting ? (
                         <>
-                          <Loader2 size={16} className="animate-spin text-black" />
-                          <span>Reserving Briefing Window...</span>
+                          <Loader2 size={16} className="animate-spin text-[#0B0E0D]" />
+                          <span>Booking your call...</span>
                         </>
                       ) : (
                         <>
-                          <span>Confirm Discovery Call Booking</span>
-                          <ArrowUpRight size={16} />
+                          <span>Confirm call booking</span>
+                          <ArrowRight size={15} />
                         </>
                       )}
                     </button>
@@ -563,61 +531,60 @@ export function USIntakeCTA({ source = 'US Flagship Landing Page', onSuccess }: 
                 </motion.div>
               )}
 
-              {/* ================================================================= */}
-              {/* SUCCESS CONFIRMATION STATE */}
-              {/* ================================================================= */}
+              {/* SUCCESS */}
               {step === 'success' && (
                 <motion.div
                   key="success"
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  initial={{ opacity: 0, scale: 0.97 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.3 }}
-                  className="py-10 text-center flex flex-col items-center space-y-6"
+                  transition={{ duration: 0.25 }}
+                  className="py-8 text-center flex flex-col items-center space-y-5"
                 >
-                  <div className="w-16 h-16 rounded-full bg-[#FF5500]/15 border border-[#FF5500]/40 text-[#FF5500] flex items-center justify-center shadow-[0_0_40px_rgba(255,85,0,0.2)]">
-                    <CheckCircle2 size={36} />
+                  <div className="w-14 h-14 rounded-full bg-[#6EC1A5]/15 border border-[#6EC1A5]/30 text-[#6EC1A5] flex items-center justify-center">
+                    <CheckCircle2 size={28} />
                   </div>
 
                   <div>
-                    <h3 className="font-display text-2xl font-bold text-white mb-2">
-                      Discovery Briefing Reserved!
+                    <h3 className="text-2xl font-medium text-[#F2F4F3] mb-2">
+                      You&apos;re booked.
                     </h3>
-                    <p className="text-zinc-400 text-sm max-w-sm mx-auto leading-relaxed">
-                      We have scheduled your 1-on-1 architecture discovery session. A calendar invite with private Google Meet details has been generated.
+                    <p className="text-[#9BA3A0] text-sm max-w-sm mx-auto leading-relaxed">
+                      We&apos;ve sent a calendar invitation with your Google Meet link to{' '}
+                      <span className="text-[#F2F4F3]">{formData.email}</span>.
                     </p>
                   </div>
 
-                  <div className="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-5 text-left w-full max-w-sm mx-auto space-y-2 font-mono text-xs">
-                    <span className="text-[10px] text-[#FF5500] block uppercase font-bold tracking-widest mb-1">
-                      🗓️ CONFIRMED APPOINTMENT
-                    </span>
-                    <p className="text-zinc-300">Date: <b className="text-white">{selectedDate}</b></p>
-                    <p className="text-zinc-300">Time: <b className="text-white">{selectedTime}</b></p>
-                    <p className="text-zinc-300">Scope: <b className="text-[#FF5500]">{selectedScope}</b></p>
-                    <p className="text-zinc-400 text-[11px] pt-1">
-                      Meeting: <span className="text-zinc-300">Google Meet link sent to your inbox.</span>
+                  <div className="bg-[#13161B] border border-white/[0.06] rounded-2xl p-5 text-left w-full max-w-sm mx-auto space-y-2 text-xs sm:text-sm">
+                    <div className="text-[11px] uppercase tracking-[0.12em] text-[#6EC1A5] font-medium mb-1">
+                      Appointment summary
+                    </div>
+                    <p className="text-[#9BA3A0]">
+                      Date: <span className="text-[#F2F4F3] font-medium">{selectedDate}</span>
+                    </p>
+                    <p className="text-[#9BA3A0]">
+                      Time: <span className="text-[#F2F4F3] font-medium">{selectedTime}</span>
+                    </p>
+                    <p className="text-[#9BA3A0]">
+                      Topic: <span className="text-[#6EC1A5] font-medium">{selectedScope}</span>
                     </p>
                   </div>
 
                   <button
+                    type="button"
                     onClick={() => {
                       setStep(1);
                       setSelectedDate('');
                       setSelectedTime('');
                     }}
-                    className="font-mono text-xs text-[#FF5500] uppercase tracking-wider hover:underline cursor-pointer"
+                    className="text-xs text-[#6EC1A5] hover:underline cursor-pointer"
                   >
-                    Schedule Another Session
+                    Book another call
                   </button>
                 </motion.div>
               )}
-
             </AnimatePresence>
-
           </div>
-
         </div>
-
       </div>
     </section>
   );

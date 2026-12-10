@@ -49,12 +49,18 @@ export function Blog() {
             const cleanIndustry = cleanPlainText(data.industry) || 'Cross-Industry';
             const cleanTags = Array.isArray(data.tags) ? data.tags.map((t: string) => cleanPlainText(t)) : [];
 
-            // Automatically clean Firestore document if any double-asterisks (stars) are present
-            if (rawContent.includes('**') || data.title?.includes('**') || data.excerpt?.includes('**') || data.category?.includes('**')) {
+            let finalContent = cleanContent;
+            const starterMatch = STARTER_BLOGS.find(sb => sb.slug === (data.slug || docSnap.id));
+            if (starterMatch && starterMatch.content && starterMatch.content.length > finalContent.length) {
+              finalContent = starterMatch.content;
+            }
+
+            // Automatically heal Firestore document if truncated or contains stars
+            if (finalContent !== rawContent || rawContent.includes('**') || data.title?.includes('**') || data.excerpt?.includes('**') || data.category?.includes('**')) {
               updateDoc(doc(db, 'blog_posts', docSnap.id), {
                 title: cleanTitle,
                 excerpt: cleanExcerpt,
-                content: cleanContent,
+                content: finalContent,
                 category: cleanCategory,
                 industry: cleanIndustry,
                 tags: cleanTags
@@ -66,7 +72,7 @@ export function Blog() {
               title: cleanTitle,
               slug: data.slug || docSnap.id,
               excerpt: cleanExcerpt,
-              content: cleanContent,
+              content: finalContent,
               coverImage: data.coverImage || '/blog_saturn_bg.jpg',
               category: cleanCategory,
               industry: cleanIndustry,

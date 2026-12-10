@@ -69,6 +69,8 @@ function repairTruncatedJson(truncatedStr) {
     escaped = (!escaped && ch === '\\');
   }
 
+  const wasTruncated = inString || openBrackets > 0 || openBraces > 0;
+
   if (inString) s += '"';
   while (openBrackets > 0) {
     s += ']';
@@ -78,7 +80,7 @@ function repairTruncatedJson(truncatedStr) {
     s += '}';
     openBraces--;
   }
-  return s;
+  return { jsonString: s, wasTruncated };
 }
 
 /**
@@ -201,20 +203,29 @@ export function parseGeminiJson(rawText) {
   if (firstBrace !== -1) {
     try {
       const repaired = repairTruncatedJson(cleaned.substring(firstBrace));
-      if (repaired) return JSON.parse(repaired);
+      if (repaired && repaired.jsonString) {
+        const obj = JSON.parse(repaired.jsonString);
+        if (repaired.wasTruncated) obj._isTruncated = true;
+        return obj;
+      }
     } catch (_) {}
 
     try {
       const sanitized = sanitizeJsonStrings(cleaned.substring(firstBrace));
       const repaired = repairTruncatedJson(sanitized);
-      if (repaired) return JSON.parse(repaired);
+      if (repaired && repaired.jsonString) {
+        const obj = JSON.parse(repaired.jsonString);
+        if (repaired.wasTruncated) obj._isTruncated = true;
+        return obj;
+      }
     } catch (_) {}
   }
 
-  // 7. Regex field extractor fallback (never lose article content!)
+  // 7. Regex field extractor fallback (flags as truncated so caller can decide)
   const fallback = extractBlogFieldsRegex(cleaned);
   if (fallback && (fallback.title || fallback.content)) {
-    console.warn('[Gemini JSON Parse] Successfully recovered blog structure using regex fallback parser.');
+    console.warn('[Gemini JSON Parse] Recovered partial blog structure using regex fallback parser.');
+    fallback._isTruncated = true;
     return fallback;
   }
 

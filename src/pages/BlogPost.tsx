@@ -216,9 +216,27 @@ export function parseMarkdownBlocks(markdown: string): MarkdownBlock[] {
     // Bullet List (- or *)
     if (/^[-*]\s+/.test(trimmed)) {
       const items: string[] = [];
-      while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
-        items.push(lines[i].trim().replace(/^[-*]\s+/, ''));
-        i++;
+      while (i < lines.length) {
+        const curLine = lines[i];
+        const curTrim = curLine.trim();
+        if (/^[-*]\s+/.test(curTrim)) {
+          items.push(curTrim.replace(/^[-*]\s+/, ''));
+          i++;
+        } else if (
+          items.length > 0 &&
+          curTrim &&
+          !/^[-*]\s+/.test(curTrim) &&
+          !/^\d+\.\s+/.test(curTrim) &&
+          !isRealHeading(curLine) &&
+          !curTrim.startsWith('```') &&
+          !curTrim.startsWith('>') &&
+          !/^[-*_]{3,}$/.test(curTrim)
+        ) {
+          items[items.length - 1] += ' ' + curTrim;
+          i++;
+        } else {
+          break;
+        }
       }
       blocks.push({ type: 'bullet-list', items });
       continue;
@@ -227,9 +245,27 @@ export function parseMarkdownBlocks(markdown: string): MarkdownBlock[] {
     // Ordered List (1. , 2. )
     if (/^\d+\.\s+/.test(trimmed)) {
       const items: string[] = [];
-      while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
-        items.push(lines[i].trim().replace(/^\d+\.\s+/, ''));
-        i++;
+      while (i < lines.length) {
+        const curLine = lines[i];
+        const curTrim = curLine.trim();
+        if (/^\d+\.\s+/.test(curTrim)) {
+          items.push(curTrim.replace(/^\d+\.\s+/, ''));
+          i++;
+        } else if (
+          items.length > 0 &&
+          curTrim &&
+          !/^\d+\.\s+/.test(curTrim) &&
+          !/^[-*]\s+/.test(curTrim) &&
+          !isRealHeading(curLine) &&
+          !curTrim.startsWith('```') &&
+          !curTrim.startsWith('>') &&
+          !/^[-*_]{3,}$/.test(curTrim)
+        ) {
+          items[items.length - 1] += ' ' + curTrim;
+          i++;
+        } else {
+          break;
+        }
       }
       blocks.push({ type: 'ordered-list', items });
       continue;
@@ -480,7 +516,16 @@ export function BlogPost() {
             }
           } catch (_) {}
 
-          // If Firestore doc had any asterisks or needs code normalization, persist cleaned text back to Firestore
+          // Also check bundled starter blogs if starter has complete/richer version
+          const stMatch = STARTER_BLOGS.find(sb => sb.slug === slug);
+          if (stMatch && stMatch.content) {
+            const stClean = normalizeMarkdownCodeBlocks(stMatch.content).replace(/\*\*/g, '');
+            if (stClean.length > content.length) {
+              content = stClean;
+            }
+          }
+
+          // If Firestore doc had any asterisks or needs code normalization or content update, persist cleaned text back to Firestore
           if (content !== docData.content || docData.title?.includes('**') || docData.excerpt?.includes('**')) {
             updateDoc(doc(db, 'blog_posts', docId), {
               content,
