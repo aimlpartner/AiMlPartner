@@ -43,35 +43,27 @@ export function HomeUS() {
       {/* ===================================================================== */}
       {/* 1. HERO                                                               */}
       {/* ===================================================================== */}
-      <section className="relative pt-36 pb-20 lg:pt-44 lg:pb-24 px-6 sm:px-10 lg:px-16 bg-[#0D0F12] overflow-hidden">
+      <section className="relative pt-28 pb-14 lg:pt-36 lg:pb-16 px-6 sm:px-10 lg:px-16 bg-[#0D0F12] overflow-hidden">
         <div
           className="absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[360px] rounded-full blur-[160px] pointer-events-none"
           style={{ background: 'rgba(45, 95, 73, 0.16)' }}
         />
 
         <div className="max-w-[960px] mx-auto text-center relative z-10 flex flex-col items-center">
-          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#6EC1A5] mb-6">
-            Practical AI. Real Business Outcomes. · Build. Automate. Grow.
-          </p>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#13161B] border border-white/[0.08] text-xs font-medium tracking-[0.03em] text-[#D7DDD9] mb-7">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#6EC1A5]" />
+            <span>Practical AI · Build. Automate. Grow.</span>
+          </div>
 
-          <h1 className="text-[2.45rem] sm:text-[3.5rem] lg:text-[4.5rem] font-medium tracking-[-0.03em] leading-[1.05] text-[#F2F4F3] mb-6">
+          <h1 className="text-[2.5rem] sm:text-[3.75rem] lg:text-[4.75rem] font-medium tracking-[-0.035em] leading-[1.04] text-[#F2F4F3] text-balance mb-6">
             Make AI work for your business.
           </h1>
 
-          <p className="text-lg sm:text-xl text-[#F2F4F3] font-medium max-w-[660px] leading-[1.45] mb-5">
-            You don’t need another AI tool. You need solutions that actually work for your business.
+          <p className="text-base sm:text-lg lg:text-[1.1875rem] text-[#9BA3A0] max-w-[600px] leading-[1.6] text-balance mb-9">
+            You don’t need another AI tool—you need solutions that actually work. We modernize websites, automate everyday workflows, and build practical AI for US businesses.
           </p>
 
-          <div className="space-y-3 text-base sm:text-[17px] text-[#9BA3A0] max-w-[680px] leading-[1.6] mb-10">
-            <p>
-              AIML Partner helps businesses modernize their digital presence, automate everyday work, build intelligent applications, and turn their expertise into market visibility.
-            </p>
-            <p>
-              From your first AI implementation to a connected, AI-powered business, we help you move from ideas to working solutions.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center gap-5 mb-7">
+          <div className="flex flex-col sm:flex-row items-center gap-5 mb-8">
             <PillButton
               label="Book an AI Opportunity Audit"
               size="lg"
@@ -87,9 +79,14 @@ export function HomeUS() {
             </Link>
           </div>
 
-          <p className="text-xs sm:text-sm text-[#6C7572]">
-            Fixed-scope projects. Transparent pricing. Practical implementation.
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-[13px] text-[#8A9490]">
+            {['Fixed-scope projects', 'Transparent pricing', 'Practical implementation'].map((item) => (
+              <span key={item} className="inline-flex items-center gap-1.5">
+                <Check size={13} className="text-[#6EC1A5]" />
+                <span>{item}</span>
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -149,9 +146,12 @@ export function HomeUS() {
             <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#6EC1A5] mb-3">
               What we do
             </p>
-            <h2 className="text-3xl sm:text-4xl lg:text-[3rem] font-medium tracking-[-0.025em] leading-[1.08] text-[#F2F4F3]">
+            <h2 className="text-3xl sm:text-4xl lg:text-[3rem] font-medium tracking-[-0.025em] leading-[1.08] text-[#F2F4F3] text-balance">
               Four ways we help your business move forward.
             </h2>
+            <p className="text-base text-[#9BA3A0] leading-[1.6] text-balance mt-4">
+              From your first AI implementation to a connected, AI-powered business, we help you move from ideas to working solutions.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

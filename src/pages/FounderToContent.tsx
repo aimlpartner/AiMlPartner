@@ -24,22 +24,17 @@ export function FounderToContent() {
       />
 
       {/* Hero */}
-      <section className="pt-36 pb-20 lg:pt-44 lg:pb-24 px-6 sm:px-10 lg:px-16 bg-[#0D0F12]">
+      <section className="pt-28 pb-16 lg:pt-36 lg:pb-20 px-6 sm:px-10 lg:px-16 bg-[#0D0F12]">
         <div className="max-w-[860px] mx-auto text-center flex flex-col items-center">
           <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#6EC1A5] mb-5">
             Founder-to-Content
           </p>
-          <h1 className="text-[2.4rem] sm:text-[3.5rem] lg:text-[4.25rem] font-medium tracking-[-0.03em] leading-[1.06] text-[#F2F4F3] mb-6">
+          <h1 className="text-[2.4rem] sm:text-[3.5rem] lg:text-[4.25rem] font-medium tracking-[-0.03em] leading-[1.06] text-[#F2F4F3] text-balance mb-6">
             Your experience is your content advantage.
           </h1>
-          <div className="space-y-3 text-base sm:text-lg text-[#9BA3A0] max-w-[640px] leading-[1.6] mb-7">
-            <p>
-              You have ideas worth sharing. Lessons worth teaching. Industry opinions worth discussing. But running a business leaves little time to consistently turn those ideas into content.
-            </p>
-            <p className="text-[#F2F4F3]">
-              Founder-to-Content changes that. You spend 60 minutes per month sharing your experience in a recorded interview. We turn your thinking into a consistent content engine that sounds like you.
-            </p>
-          </div>
+          <p className="text-base sm:text-lg text-[#9BA3A0] max-w-[600px] leading-[1.6] text-balance mb-7">
+            Spend 60 minutes a month in a recorded interview. We turn your ideas, lessons, and perspective into a consistent content engine that sounds like you.
+          </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 mb-9">
             <span className="px-4 py-2 rounded-full bg-[#13161B] border border-white/[0.08] text-sm text-[#D7DDD9]">

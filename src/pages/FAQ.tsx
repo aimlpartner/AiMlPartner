@@ -31,15 +31,15 @@ export function FAQ() {
       />
 
       {/* Hero */}
-      <section className="pt-36 pb-16 lg:pt-44 lg:pb-20 px-6 sm:px-10 lg:px-16 bg-[#0D0F12]">
+      <section className="pt-28 pb-16 lg:pt-36 lg:pb-20 px-6 sm:px-10 lg:px-16 bg-[#0D0F12]">
         <div className="max-w-[820px] mx-auto text-center">
           <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#6EC1A5] mb-5">
             FAQ
           </p>
-          <h1 className="text-[2.4rem] sm:text-[3.5rem] lg:text-[4.25rem] font-medium tracking-[-0.03em] leading-[1.06] text-[#F2F4F3] mb-6">
+          <h1 className="text-[2.4rem] sm:text-[3.5rem] lg:text-[4.25rem] font-medium tracking-[-0.03em] leading-[1.06] text-[#F2F4F3] text-balance mb-6">
             Frequently asked questions.
           </h1>
-          <p className="text-base sm:text-lg text-[#9BA3A0] max-w-[600px] mx-auto leading-[1.6]">
+          <p className="text-base sm:text-lg text-[#9BA3A0] max-w-[600px] mx-auto leading-[1.6] text-balance">
             Clear answers about what we build, how pricing works, timelines and ongoing support.
           </p>
         </div>

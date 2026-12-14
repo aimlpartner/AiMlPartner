@@ -41,6 +41,7 @@ interface PillarPageMeta {
   seoTitle: string;
   seoDescription: string;
   heroH1: string;
+  heroSubtitle: string;
   leadParagraphs: string[];
   pageCta: string;
   defaultScope: string;
@@ -54,6 +55,8 @@ const PILLAR_META: Record<string, PillarPageMeta> = {
     seoDescription:
       'Build modern business websites, AI applications, MVPs, software integrations and MCP solutions with AIML Partner.',
     heroH1: 'Build better digital experiences. Modernize how your business works.',
+    heroSubtitle:
+      'We improve existing platforms, build websites and AI-native applications, and connect the tools your business relies on—with clear scope and deliverables.',
     leadParagraphs: [
       'Your website, software and digital systems should make business easier, not create additional work.',
       'We help businesses improve existing digital platforms, build new applications and connect the technology they depend on.',
@@ -69,6 +72,8 @@ const PILLAR_META: Record<string, PillarPageMeta> = {
     seoDescription:
       'Automate sales, customer service, finance, HR and business operations with practical AI workflow automation and assistants.',
     heroH1: 'Spend less time on repetitive work. Spend more time growing your business.',
+    heroSubtitle:
+      'We identify repetitive processes and build practical workflow automation using AI, APIs, and human approval steps inside your existing systems.',
     leadParagraphs: [
       'Your employees shouldn’t have to manually move information between applications, answer the same questions repeatedly or spend hours preparing routine reports.',
       'We help identify these repetitive processes and build practical automation that works with your existing business systems.',
@@ -84,6 +89,8 @@ const PILLAR_META: Record<string, PillarPageMeta> = {
     seoDescription:
       'Build a stronger business brand and founder presence with positioning, personal branding, content strategy and multi-channel distribution.',
     heroH1: 'Your expertise deserves to be seen, understood and remembered.',
+    heroSubtitle:
+      'We turn founder knowledge and business expertise into a recognizable voice, LinkedIn presence, and repeatable distribution system—not generic AI slop.',
     leadParagraphs: [
       'You may have an excellent product, valuable industry knowledge or years of experience. But if your audience doesn’t consistently see your value, understand your difference or remember your brand, growth becomes harder.',
       'We help founders, consultants and businesses turn their knowledge, expertise and ideas into consistent content and market presence.',
@@ -99,6 +106,8 @@ const PILLAR_META: Record<string, PillarPageMeta> = {
     seoDescription:
       'Explain your software and technology products with product demo videos, animated explainers and launch video packages.',
     heroH1: 'Make your product easier to understand, trust and buy.',
+    heroSubtitle:
+      'We produce clear product intro videos, software demos, animated explainers, and launch kits that make complex technology easy to understand.',
     leadParagraphs: [
       'A good product can still be difficult to sell when customers don’t understand what it does, why it matters or how it works.',
       'We help technology businesses communicate their product value through clear product videos, demonstrations, animation and launch assets.',
@@ -153,7 +162,7 @@ export function ServiceDetail() {
       />
 
       {/* Hero */}
-      <section className="pt-36 pb-20 lg:pt-44 lg:pb-24 px-6 sm:px-10 lg:px-16 bg-[#0D0F12]">
+      <section className="pt-28 pb-16 lg:pt-36 lg:pb-20 px-6 sm:px-10 lg:px-16 bg-[#0D0F12]">
         <div className="max-w-[880px] mx-auto text-center flex flex-col items-center">
           <Link
             to="/services"
@@ -171,15 +180,13 @@ export function ServiceDetail() {
             {pillar.num} · {pillar.title}
           </p>
 
-          <h1 className="text-[2.3rem] sm:text-[3.35rem] lg:text-[4rem] font-medium tracking-[-0.03em] leading-[1.06] text-[#F2F4F3] mb-6">
+          <h1 className="text-[2.3rem] sm:text-[3.35rem] lg:text-[4rem] font-medium tracking-[-0.03em] leading-[1.06] text-[#F2F4F3] text-balance mb-6">
             {meta.heroH1}
           </h1>
 
-          <div className="space-y-3 text-base sm:text-[17px] text-[#9BA3A0] max-w-[660px] leading-[1.6] mb-9">
-            {meta.leadParagraphs.map((para) => (
-              <p key={para}>{para}</p>
-            ))}
-          </div>
+          <p className="text-base sm:text-lg text-[#9BA3A0] max-w-[600px] leading-[1.6] text-balance mb-9">
+            {meta.heroSubtitle}
+          </p>
 
           <PillButton
             label={meta.pageCta}
