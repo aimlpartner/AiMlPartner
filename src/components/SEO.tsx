@@ -9,13 +9,13 @@ interface SEOProps {
 }
 
 export function SEO({ title, description, url = 'https://aimlpartner.com', schema }: SEOProps) {
-  const fullTitle = `${title} | AIMLPartner`;
+  const fullTitle = /aiml\s*partner/i.test(title) ? title : `${title} | AIML Partner`;
   const defaultSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "AIMLPartner",
+    "name": "AIML Partner",
     "url": "https://aimlpartner.com",
-    "description": "Enterprise AI engineering and custom automation solutions based in Bedminster, NJ.",
+    "description": "Practical AI. Real Business Outcomes. AIML Partner helps US businesses implement AI, automate workflows, build websites and applications, and grow their brand.",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Bedminster",

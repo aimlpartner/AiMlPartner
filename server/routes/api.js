@@ -6,6 +6,7 @@ import { analyzeHandler } from '../controllers/analyzeController.js';
 import { emailReportHandler } from '../controllers/emailController.js';
 import { buildRequestHandler } from '../controllers/buildController.js';
 import { bookCallHandler } from '../controllers/bookCallController.js';
+import { contactInquiryHandler } from '../controllers/contactController.js';
 import { parseJobDescriptionHandler } from '../controllers/jobParserController.js';
 import {
   getBlogConfigHandler,
@@ -30,6 +31,7 @@ router.post('/analyze', analyzeHandler);
 router.post('/email-report', emailReportHandler);
 router.post('/build-request', buildRequestHandler);
 router.post('/book-call', bookCallHandler);
+router.post('/contact', contactInquiryHandler);
 router.post('/parse-job-description', parseJobDescriptionHandler);
 
 // Automated Blog System endpoints

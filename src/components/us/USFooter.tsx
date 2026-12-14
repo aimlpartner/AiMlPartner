@@ -1,68 +1,54 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { PillButton } from '../ui/PillButton';
+import { BUSINESS_EMAIL } from '../../data/blueprintData';
 
 export function USFooter() {
-  const navigate = useNavigate();
-
-  const handleBookCall = (e: React.MouseEvent<HTMLElement>) => {
-    e.preventDefault();
-    const el = document.getElementById('intake');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      navigate('/#intake');
-    }
-  };
-
   const columns = [
     {
       heading: 'Services',
       links: [
-        { label: 'Dental & Healthcare', to: '/services/dental-healthcare' },
-        { label: 'AI Automations', to: '/services/ai-automations' },
-        { label: 'Web Design & Dev', to: '/services/web-design' },
-        { label: 'Product Launch Videos', to: '/services/product-launch-videos' },
-        { label: 'Social Media Handling', to: '/services/social-media' },
-        { label: 'All Services', to: '/services' },
-      ],
-    },
-    {
-      heading: 'Our Work',
-      links: [
-        { label: 'BrandToPost', to: '/work#brandtopost' },
-        { label: 'KNWN', to: '/work#knwn' },
-        { label: 'Superhero Gym', to: '/work#superhero-gym' },
-        { label: 'All Projects', to: '/work' },
+        { label: 'Build & Modernize', to: '/services/build-modernize' },
+        { label: 'AI & Automation', to: '/services/ai-automation' },
+        { label: 'Brand & Distribution', to: '/services/brand-distribution' },
+        { label: 'Product Launch & Media', to: '/services/product-media' },
       ],
     },
     {
       heading: 'Company',
       links: [
         { label: 'About', to: '/about' },
-        { label: 'Pricing', to: '/pricing' },
-        { label: 'Blog', to: '/blog' },
-        { label: 'Careers', to: '/careers' },
+        { label: 'How We Work', to: '/how-we-work' },
+        { label: 'Industries', to: '/industries' },
+        { label: 'Our Work', to: '/work' },
+        { label: 'Insights', to: '/blog' },
+        { label: 'Contact', to: '/contact' },
       ],
     },
     {
-      heading: 'More',
+      heading: 'Resources',
       links: [
-        { label: 'Free AI Auditor', to: '/analyzer' },
-        { label: 'Industry Blueprints', to: '/what-we-automate' },
-        { label: 'Book a Call', to: '/#intake' },
-        { label: 'info@aimlpartner.com', href: 'mailto:info@aimlpartner.com' },
+        { label: 'Pricing', to: '/pricing' },
+        { label: 'AI Opportunity Audit', to: '/ai-opportunity-audit' },
+        { label: 'Founder-to-Content', to: '/founder-to-content' },
+        { label: 'FAQs', to: '/faq' },
       ],
+    },
+    {
+      heading: 'Contact',
+      links: [
+        { label: BUSINESS_EMAIL, href: `mailto:${BUSINESS_EMAIL}` },
+      ],
+      note: 'Serving NYC, New Jersey and businesses across the United States.',
     },
   ];
 
   return (
     <footer className="bg-[#090B0E] text-[#F2F4F3] border-t border-white/[0.06] py-20 lg:py-24 px-6 sm:px-10 lg:px-16 font-sans">
       <div className="max-w-[1280px] mx-auto">
-        {/* Top Row: Brand CTA + 4-Column Sitemap */}
         <div className="flex flex-col lg:flex-row justify-between gap-14 lg:gap-16">
-          {/* Left CTA Column */}
-          <div className="max-w-sm space-y-5">
+          {/* Brand Summary & Primary Audit CTA */}
+          <div className="max-w-sm space-y-4">
             <Link to="/" className="inline-block" aria-label="AIML Partner Home">
               <img
                 src="/aimlpartner_logo.png"
@@ -70,20 +56,28 @@ export function USFooter() {
                 className="h-7 w-auto object-contain"
               />
             </Link>
-            <p className="text-sm sm:text-base text-[#9BA3A0] leading-relaxed">
-              AI automations, websites, launch videos, and social media — built simply for real businesses.
+            <div className="space-y-1.5 pt-1">
+              <div className="text-base font-medium text-[#F2F4F3]">
+                Make AI work for your business.
+              </div>
+              <div className="text-xs font-medium uppercase tracking-[0.14em] text-[#6EC1A5]">
+                Build. Automate. Grow.
+              </div>
+            </div>
+            <p className="text-sm text-[#9BA3A0] leading-relaxed">
+              Practical AI, technology and growth solutions for modern businesses.
             </p>
-            <div className="pt-1">
+            <div className="pt-2">
               <PillButton
-                label="Book a free call"
+                label="Book an AI Opportunity Audit"
                 size="md"
                 variant="primary"
-                onClick={handleBookCall}
+                to="/ai-opportunity-audit"
               />
             </div>
           </div>
 
-          {/* Right 4-Column Sitemap */}
+          {/* 4-Column Sitemap */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-10 lg:gap-12">
             {columns.map((col) => (
               <div key={col.heading} className="space-y-4">
@@ -93,7 +87,7 @@ export function USFooter() {
                 <ul className="space-y-2.5">
                   {col.links.map((link) => (
                     <li key={link.label}>
-                      {link.to ? (
+                      {'to' in link && link.to ? (
                         <Link
                           to={link.to}
                           className="text-sm text-[#9BA3A0] hover:text-[#F2F4F3] transition-colors"
@@ -102,7 +96,7 @@ export function USFooter() {
                         </Link>
                       ) : (
                         <a
-                          href={link.href}
+                          href={'href' in link ? link.href : '#'}
                           className="text-sm text-[#6EC1A5] hover:text-[#82D0B6] transition-colors break-all"
                         >
                           {link.label}
@@ -111,20 +105,27 @@ export function USFooter() {
                     </li>
                   ))}
                 </ul>
+                {col.note && (
+                  <p className="text-xs text-[#6C7572] leading-relaxed pt-1">
+                    {col.note}
+                  </p>
+                )}
               </div>
             ))}
           </div>
         </div>
 
-        {/* Bottom Bar */}
+        {/* Bottom Legal Row */}
         <div className="mt-16 pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#6C7572]">
-          <p>© {new Date().getFullYear()} AIML Partner Inc. · Bedminster, New Jersey</p>
-          <a
-            href="mailto:info@aimlpartner.com"
-            className="hover:text-[#F2F4F3] transition-colors"
-          >
-            info@aimlpartner.com
-          </a>
+          <p>© 2026 AIML Partner. All rights reserved.</p>
+          <div className="flex items-center gap-6">
+            <Link to="/privacy-policy" className="hover:text-[#F2F4F3] transition-colors">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="hover:text-[#F2F4F3] transition-colors">
+              Terms &amp; Conditions
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

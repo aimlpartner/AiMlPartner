@@ -1,19 +1,25 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Calendar as CalendarIcon, User, Mail, Building, CheckCircle2, Loader2, ArrowRight, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { BUSINESS_EMAIL } from '../../data/blueprintData';
 
 interface USIntakeCTAProps {
   source?: string;
+  defaultScope?: string;
+  eyebrow?: string;
+  heading?: string;
+  subheading?: string;
   onSuccess?: (details: { name: string; email: string; company: string; date: string; time: string; scope: string }) => void;
 }
 
 const SCOPES = [
-  'Dental & Healthcare',
-  'AI Automations',
-  'Web Design & Development',
-  'Product Launch Video',
-  'Social Media Handling',
-  "Not sure yet — let's figure it out",
+  'AI Opportunity Audit ($500)',
+  'Build & Modernize',
+  'AI & Business Automation',
+  'Brand & Distribution',
+  'Product Launch & Media',
+  'Founder-to-Content System',
+  "Not sure yet — let's talk",
 ];
 
 const TIME_SLOTS = [
@@ -23,14 +29,25 @@ const TIME_SLOTS = [
   '03:00 PM', '03:30 PM', '04:00 PM', '04:30 PM',
 ];
 
-export function USIntakeCTA({ source = 'Website', onSuccess }: USIntakeCTAProps) {
+export function USIntakeCTA({
+  source = 'Website',
+  defaultScope = 'AI Opportunity Audit ($500)',
+  eyebrow = 'Start a conversation',
+  heading = 'Let’s find a better way to run, build and grow your business.',
+  subheading = "Tell us what is taking too much time, what isn’t working, or what you want to build. We’ll help you identify the next practical step.",
+  onSuccess,
+}: USIntakeCTAProps) {
   const [step, setStep] = useState<1 | 2 | 3 | 'success'>(1);
   const [selectedDate, setSelectedDate] = useState<string>('');
   const [selectedTime, setSelectedTime] = useState<string>('');
-  const [selectedScope, setSelectedScope] = useState<string>('AI Automations');
+  const [selectedScope, setSelectedScope] = useState<string>(defaultScope);
   const [formData, setFormData] = useState({ name: '', email: '', company: '', details: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    setSelectedScope(defaultScope);
+  }, [defaultScope]);
 
   const [currentMonth, setCurrentMonth] = useState(new Date());
 
@@ -135,7 +152,7 @@ export function USIntakeCTA({ source = 'Website', onSuccess }: USIntakeCTAProps)
       });
 
       if (!response.ok) {
-        throw new Error('Could not save your booking right now. Please try again or email info@aimlpartner.com.');
+        throw new Error(`Could not save your booking right now. Please try again or email ${BUSINESS_EMAIL}.`);
       }
 
       setStep('success');
@@ -162,7 +179,6 @@ export function USIntakeCTA({ source = 'Website', onSuccess }: USIntakeCTAProps)
       id="intake"
       className="py-24 lg:py-32 px-6 sm:px-10 lg:px-16 bg-[#0D0F12] text-[#F2F4F3] border-t border-white/[0.06] relative overflow-hidden"
     >
-      {/* Subtle forest ambient glow */}
       <div
         className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full blur-[180px] pointer-events-none"
         style={{ background: 'rgba(45, 95, 73, 0.14)' }}
@@ -170,33 +186,33 @@ export function USIntakeCTA({ source = 'Website', onSuccess }: USIntakeCTAProps)
 
       <div className="max-w-[1280px] mx-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Plain-English Promise */}
+          {/* Left Column */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-4">
               <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#6EC1A5]">
-                Book a call
+                {eyebrow}
               </p>
-              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-medium tracking-[-0.025em] leading-[1.08] text-[#F2F4F3]">
-                Book a free 30-minute call.
+              <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-medium tracking-[-0.025em] leading-[1.08] text-[#F2F4F3]">
+                {heading}
               </h2>
               <p className="text-base sm:text-lg text-[#9BA3A0] leading-[1.6]">
-                Tell us what you want to fix, build, or launch. We&apos;ll walk through your options in plain English and share a clear plan and fixed price—no obligation.
+                {subheading}
               </p>
             </div>
 
             <div className="space-y-4 pt-6 border-t border-white/[0.06]">
               {[
                 {
-                  title: 'Free 30-minute conversation',
-                  desc: 'Zero sales pressure. You leave with clear ideas even if we do not work together.',
+                  title: 'Business-first conversation',
+                  desc: 'We focus on your business problem before recommending any tool or software.',
                 },
                 {
-                  title: 'Talk directly with the builders',
-                  desc: 'You speak with the people who actually design, write, and build your project.',
+                  title: 'Fixed-scope projects & transparent pricing',
+                  desc: 'Know what is included, when it launches, and what it costs before work starts.',
                 },
                 {
-                  title: 'Clear fixed pricing upfront',
-                  desc: 'We send a flat price and timeline before anything begins—no surprise hourly bills.',
+                  title: 'Serving NYC, New Jersey & the US',
+                  desc: 'Practical implementation with clear deliverables and human oversight.',
                 },
               ].map((item) => (
                 <div key={item.title} className="flex items-start gap-3">
@@ -212,12 +228,12 @@ export function USIntakeCTA({ source = 'Website', onSuccess }: USIntakeCTAProps)
             </div>
 
             <div className="p-5 rounded-2xl bg-[#13161B] border border-white/[0.06] flex flex-wrap items-center justify-between gap-3 text-sm">
-              <span className="text-[#6C7572]">Prefer email?</span>
+              <span className="text-[#6C7572]">Email directly</span>
               <a
-                href="mailto:info@aimlpartner.com"
+                href={`mailto:${BUSINESS_EMAIL}`}
                 className="text-[#6EC1A5] hover:text-[#82D0B6] font-medium transition-colors"
               >
-                info@aimlpartner.com
+                {BUSINESS_EMAIL}
               </a>
             </div>
           </div>
@@ -244,7 +260,6 @@ export function USIntakeCTA({ source = 'Website', onSuccess }: USIntakeCTAProps)
             )}
 
             <AnimatePresence mode="wait">
-              {/* STEP 1: DATE SELECTION */}
               {step === 1 && (
                 <motion.div
                   key="step1"
@@ -259,14 +274,13 @@ export function USIntakeCTA({ source = 'Website', onSuccess }: USIntakeCTAProps)
                       Step 1 of 3 · Pick a day
                     </span>
                     <h3 className="text-2xl font-medium text-[#F2F4F3] tracking-tight">
-                      Choose a date
+                      Book a 30-minute call
                     </h3>
                     <p className="text-sm text-[#9BA3A0] mt-1">
-                      Select any available weekday or Saturday for a 30-minute call.
+                      Choose any available weekday or Saturday.
                     </p>
                   </div>
 
-                  {/* Month Switcher */}
                   <div className="flex items-center justify-between bg-[#13161B] border border-white/[0.06] rounded-xl px-4 py-2.5">
                     <div className="flex items-center gap-2">
                       <CalendarIcon size={16} className="text-[#6EC1A5]" />
@@ -301,7 +315,6 @@ export function USIntakeCTA({ source = 'Website', onSuccess }: USIntakeCTAProps)
                     </div>
                   </div>
 
-                  {/* Date Grid */}
                   <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
                     {bookingDates.map((date) => {
                       const dateStr = formatDateValue(date);
@@ -343,7 +356,6 @@ export function USIntakeCTA({ source = 'Website', onSuccess }: USIntakeCTAProps)
                 </motion.div>
               )}
 
-              {/* STEP 2: TIME SELECTION */}
               {step === 2 && (
                 <motion.div
                   key="step2"
@@ -410,7 +422,6 @@ export function USIntakeCTA({ source = 'Website', onSuccess }: USIntakeCTAProps)
                 </motion.div>
               )}
 
-              {/* STEP 3: CONTACT & TOPIC */}
               {step === 3 && (
                 <motion.div
                   key="step3"
@@ -469,7 +480,7 @@ export function USIntakeCTA({ source = 'Website', onSuccess }: USIntakeCTAProps)
                         <input
                           type="text"
                           required
-                          placeholder="Your name *"
+                          placeholder="Full name *"
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#13161B] border border-white/[0.08] text-[#F2F4F3] placeholder-[#6C7572] text-sm focus:outline-none focus:border-[#6EC1A5] transition-colors"
@@ -480,7 +491,7 @@ export function USIntakeCTA({ source = 'Website', onSuccess }: USIntakeCTAProps)
                         <input
                           type="email"
                           required
-                          placeholder="Email address *"
+                          placeholder="Business email *"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#13161B] border border-white/[0.08] text-[#F2F4F3] placeholder-[#6C7572] text-sm focus:outline-none focus:border-[#6EC1A5] transition-colors"
@@ -493,7 +504,7 @@ export function USIntakeCTA({ source = 'Website', onSuccess }: USIntakeCTAProps)
                       <input
                         type="text"
                         required
-                        placeholder="Business or clinic name *"
+                        placeholder="Company name *"
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                         className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#13161B] border border-white/[0.08] text-[#F2F4F3] placeholder-[#6C7572] text-sm focus:outline-none focus:border-[#6EC1A5] transition-colors"
@@ -503,7 +514,7 @@ export function USIntakeCTA({ source = 'Website', onSuccess }: USIntakeCTAProps)
                     <div>
                       <textarea
                         rows={2}
-                        placeholder="Anything helpful to know before we chat (optional)..."
+                        placeholder="Tell us what is taking too much time or what you want to build (optional)..."
                         value={formData.details}
                         onChange={(e) => setFormData({ ...formData, details: e.target.value })}
                         className="w-full px-4 py-3 rounded-xl bg-[#13161B] border border-white/[0.08] text-[#F2F4F3] placeholder-[#6C7572] text-sm focus:outline-none focus:border-[#6EC1A5] transition-colors resize-none"
@@ -531,7 +542,6 @@ export function USIntakeCTA({ source = 'Website', onSuccess }: USIntakeCTAProps)
                 </motion.div>
               )}
 
-              {/* SUCCESS */}
               {step === 'success' && (
                 <motion.div
                   key="success"
