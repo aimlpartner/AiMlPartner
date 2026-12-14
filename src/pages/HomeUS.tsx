@@ -31,6 +31,25 @@ const PILLAR_ICONS: Record<string, React.ComponentType<{ size?: number; classNam
   'product-media': Film,
 };
 
+const HERO_PILLAR_SUMMARY: Record<string, { summary: string; price: string }> = {
+  'build-modernize': {
+    summary: 'Websites, MVPs, integrations & MCP',
+    price: 'From $300',
+  },
+  'ai-automation': {
+    summary: 'Workflows, lead routing & assistants',
+    price: 'From $500',
+  },
+  'brand-distribution': {
+    summary: 'Positioning, LinkedIn & content engines',
+    price: 'From $1,800/mo',
+  },
+  'product-media': {
+    summary: 'Product demos, explainers & launch kits',
+    price: 'From $750',
+  },
+};
+
 export function HomeUS() {
   return (
     <div className="bg-[#0D0F12] text-[#F2F4F3] min-h-screen font-sans selection:bg-[#6EC1A5] selection:text-[#0B0E0D]">
@@ -41,59 +60,147 @@ export function HomeUS() {
       />
 
       {/* ===================================================================== */}
-      {/* 1. HERO                                                               */}
+      {/* 1. HERO & VENTURES MARQUEE (Full-Viewport Editorial Split)            */}
       {/* ===================================================================== */}
-      <section className="relative pt-28 pb-14 lg:pt-36 lg:pb-16 px-6 sm:px-10 lg:px-16 bg-[#0D0F12] overflow-hidden">
+      <section className="relative min-h-[100svh] pt-[76px] flex flex-col justify-between bg-[#0D0F12] overflow-hidden">
+        {/* Subtle restrained ambient radial + hair-thin architectural grid */}
         <div
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[360px] rounded-full blur-[160px] pointer-events-none"
-          style={{ background: 'rgba(45, 95, 73, 0.16)' }}
+          className="absolute -top-24 right-[-10%] w-[680px] h-[520px] rounded-full blur-[160px] pointer-events-none"
+          style={{ background: 'rgba(45, 95, 73, 0.14)' }}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.03] pointer-events-none"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(242,244,243,0.7) 1px, transparent 1px), linear-gradient(to bottom, rgba(242,244,243,0.7) 1px, transparent 1px)',
+            backgroundSize: '64px 64px',
+          }}
         />
 
-        <div className="max-w-[960px] mx-auto text-center relative z-10 flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#13161B] border border-white/[0.08] text-xs font-medium tracking-[0.03em] text-[#D7DDD9] mb-7">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#6EC1A5]" />
-            <span>Practical AI · Build. Automate. Grow.</span>
-          </div>
+        <div className="flex-1 flex items-center w-full relative z-10">
+          <div className="max-w-[1280px] mx-auto w-full px-6 sm:px-10 lg:px-16 py-8 lg:py-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Column: Editorial Headline + CTAs */}
+              <div className="lg:col-span-7">
+                <div className="flex items-center gap-3 mb-6">
+                  <span className="w-7 h-[1px] bg-[#6EC1A5]" />
+                  <span className="text-xs font-medium uppercase tracking-[0.16em] text-[#6EC1A5]">
+                    Practical AI · Build. Automate. Grow.
+                  </span>
+                </div>
 
-          <h1 className="text-[2.5rem] sm:text-[3.75rem] lg:text-[4.75rem] font-medium tracking-[-0.035em] leading-[1.04] text-[#F2F4F3] text-balance mb-6">
-            Make AI work for your business.
-          </h1>
+                <h1 className="text-[2.5rem] sm:text-[3.5rem] lg:text-[3.35rem] xl:text-[4.25rem] font-medium tracking-[-0.035em] leading-[1.03] text-[#F2F4F3] mb-6">
+                  Make AI work
+                  <br />
+                  for your business<span className="text-[#6EC1A5]">.</span>
+                </h1>
 
-          <p className="text-base sm:text-lg lg:text-[1.1875rem] text-[#9BA3A0] max-w-[600px] leading-[1.6] text-balance mb-9">
-            You don’t need another AI tool—you need solutions that actually work. We modernize websites, automate everyday workflows, and build practical AI for US businesses.
-          </p>
+                <p className="text-base sm:text-lg text-[#9BA3A0] max-w-[520px] leading-[1.6] mb-8">
+                  You don’t need another AI tool. We modernize websites, automate everyday workflows, and build practical AI solutions with fixed scope and transparent pricing.
+                </p>
 
-          <div className="flex flex-col sm:flex-row items-center gap-5 mb-8">
-            <PillButton
-              label="Book an AI Opportunity Audit"
-              size="lg"
-              variant="primary"
-              to="/ai-opportunity-audit"
-            />
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#9BA3A0] hover:text-[#F2F4F3] transition-colors py-2"
-            >
-              <span>Explore Our Services</span>
-              <ArrowRight size={15} />
-            </Link>
-          </div>
+                <div className="flex flex-wrap items-center gap-4">
+                  <PillButton
+                    label="Book an AI Opportunity Audit"
+                    size="lg"
+                    variant="primary"
+                    to="/ai-opportunity-audit"
+                  />
+                  <Link
+                    to="/services"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] hover:border-[#6EC1A5]/50 bg-white/[0.02] hover:bg-white/[0.04] px-6 py-3.5 text-sm font-medium text-[#D7DDD9] hover:text-[#F2F4F3] transition-colors"
+                  >
+                    <span>Explore Our Services</span>
+                    <ArrowRight size={15} />
+                  </Link>
+                </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-[13px] text-[#8A9490]">
-            {['Fixed-scope projects', 'Transparent pricing', 'Practical implementation'].map((item) => (
-              <span key={item} className="inline-flex items-center gap-1.5">
-                <Check size={13} className="text-[#6EC1A5]" />
-                <span>{item}</span>
-              </span>
-            ))}
+                <div className="mt-8 pt-6 border-t border-white/[0.06] flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#7D8783]">
+                  <span>Fixed-scope projects</span>
+                  <span>Transparent USD pricing</span>
+                  <span>Serving NYC, NJ &amp; US businesses</span>
+                </div>
+              </div>
+
+              {/* Right Column: Interactive Capability & Pricing Directory */}
+              <div className="lg:col-span-5">
+                <div className="rounded-2xl bg-[#13161B] border border-white/[0.08] overflow-hidden shadow-2xl shadow-black/30">
+                  <div className="px-5 sm:px-6 py-3.5 border-b border-white/[0.06] flex items-center justify-between gap-4">
+                    <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#6C7572]">
+                      What we deliver
+                    </span>
+                    <span className="text-[11px] font-medium text-[#6EC1A5]">
+                      04 Core Pillars
+                    </span>
+                  </div>
+
+                  <div className="divide-y divide-white/[0.06]">
+                    {SERVICE_PILLARS.map((pillar) => {
+                      const meta = HERO_PILLAR_SUMMARY[pillar.slug];
+                      return (
+                        <Link
+                          key={pillar.slug}
+                          to={pillar.url}
+                          className="group flex items-center justify-between gap-4 px-5 sm:px-6 py-3.5 hover:bg-white/[0.025] transition-colors"
+                        >
+                          <div className="flex items-start gap-3 min-w-0">
+                            <span className="text-xs font-medium text-[#6C7572] group-hover:text-[#6EC1A5] w-5 pt-0.5 shrink-0 transition-colors">
+                              {pillar.num}
+                            </span>
+                            <div className="min-w-0">
+                              <div className="text-sm sm:text-[15px] font-medium text-[#F2F4F3] group-hover:text-[#6EC1A5] transition-colors">
+                                {pillar.title}
+                              </div>
+                              <div className="text-xs text-[#8A9490] truncate mt-0.5">
+                                {meta?.summary || pillar.headline}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-2.5 shrink-0">
+                            <span className="text-xs font-medium text-[#9BA3A0] whitespace-nowrap">
+                              {meta?.price || pillar.startingPrice}
+                            </span>
+                            <ArrowUpRight
+                              size={15}
+                              className="text-[#6C7572] group-hover:text-[#6EC1A5] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
+                            />
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
+
+                  <Link
+                    to="/ai-opportunity-audit"
+                    className="group flex items-center justify-between gap-4 px-5 sm:px-6 py-3.5 bg-[#17231E] hover:bg-[#1B2A24] border-t border-[#6EC1A5]/20 transition-colors"
+                  >
+                    <div>
+                      <div className="text-xs font-medium text-[#6EC1A5]">
+                        Start with an AI Opportunity Audit
+                      </div>
+                      <div className="text-xs text-[#9BA3A0] mt-0.5">
+                        Workflow review + 30–90 day roadmap · 3–5 days
+                      </div>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#F2F4F3] shrink-0">
+                      <span>$500</span>
+                      <ArrowRight
+                        size={14}
+                        className="text-[#6EC1A5] group-hover:translate-x-0.5 transition-transform"
+                      />
+                    </span>
+                  </Link>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </section>
 
-      {/* ===================================================================== */}
-      {/* VENTURES & CLIENTS MARQUEE                                            */}
-      {/* ===================================================================== */}
-      <LogoMarquee label="Our ventures & clients" />
+        <div className="relative z-10 shrink-0">
+          <LogoMarquee label="Our ventures & clients" />
+        </div>
+      </section>
 
       {/* ===================================================================== */}
       {/* 2. THE PROBLEM                                                        */}
