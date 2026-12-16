@@ -1,6 +1,7 @@
 import { generatePdfReport } from '../lib/pdfReport.js';
 import { formatCurrencyValue } from '../lib/currencies.js';
 import { sendEmails, FROM_EMAIL, TO_EMAIL } from '../lib/mailer.js';
+import { FOUNDER_EMAIL } from '../config/env.js';
 import { clientReportEmail } from '../templates/clientReportEmail.js';
 import { adminReportEmail } from '../templates/adminReportEmail.js';
 
@@ -24,16 +25,16 @@ export async function emailReportHandler(req, res) {
     const pdfFilename = `operational-audit-${analysisResult.businessName.replace(/\s+/g, '-').toLowerCase()}.pdf`;
 
     const clientMailOptions = {
-      from: `"AIMLpartner Diagnostics" <${FROM_EMAIL}>`,
-      replyTo: 'info@aimlpartner.com',
+      from: `"AIML Partner" <${FROM_EMAIL}>`,
+      replyTo: FOUNDER_EMAIL,
       to: email,
-      subject: `Your AI Operational Diagnostic Audit Report - ${analysisResult.businessName}`,
+      subject: `Your AI Operational Diagnostic Audit Report — ${analysisResult.businessName}`,
       html: clientReportEmail({ name, company, analysisResult, currencyCode, websiteUrl }),
       attachments: [{ filename: pdfFilename, content: pdfBuffer }],
     };
 
     const adminMailOptions = {
-      from: `"AIMLpartner Diagnostics" <${FROM_EMAIL}>`,
+      from: `"AIML Partner Diagnostics" <${FROM_EMAIL}>`,
       replyTo: email,
       to: TO_EMAIL,
       subject: `[AI Lead Generated] Operational Audit Report for ${analysisResult.businessName} (${name})`,

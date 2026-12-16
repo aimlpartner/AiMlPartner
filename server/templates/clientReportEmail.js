@@ -1,72 +1,113 @@
 import { formatCurrencyValue } from '../lib/currencies.js';
+import {
+  renderEnterpriseEmail,
+  renderGreeting,
+  renderCalloutBox,
+  renderCtaRow,
+  escapeHtml,
+} from './emailLayout.js';
+
+const FONT_STACK = "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
 /**
- * Client-facing diagnostic audit report email HTML.
+ * Client-facing AI Operational Diagnostic Audit report email (Light Stationery Edition).
  */
 export function clientReportEmail({ name, company, analysisResult, currencyCode, websiteUrl }) {
-  return `
-    <div style="font-family: 'Outfit', 'Inter', sans-serif; background-color: #f8fafc; padding: 40px 20px; color: #1e293b; margin: 0;">
-      <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; background: #ffffff; border-radius: 24px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.1);">
-        <!-- Header banner -->
-        <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 35px; text-align: center; border-bottom: 3px solid #0284c7;">
-          <img src="https://aimlpartner.com/aimlpartner_logo.png" alt="AIMLpartner Logo" style="height: 45px; width: auto; display: block; margin: 0 auto;" />
-          <h1 style="color: #ffffff; font-size: 22px; font-weight: 800; margin-top: 20px; margin-bottom: 0; letter-spacing: -0.5px;">AI Operational Audit Report</h1>
-          <p style="color: #94a3b8; font-size: 12px; margin-top: 5px; margin-bottom: 0; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600;">Enterprise Diagnostic Insights</p>
-        </div>
+  const departments = Array.isArray(analysisResult?.departments) ? analysisResult.departments : [];
+  const roiFormatted = formatCurrencyValue(analysisResult.annualReclaimedROI, currencyCode);
 
-        <!-- Body -->
-        <div style="padding: 40px 30px;">
-          <p style="font-size: 16px; line-height: 1.6; margin-top: 0; color: #0f172a;">Hello <strong>${name || 'Visitor'}</strong>,</p>
-          <p style="font-size: 14px; line-height: 1.6; color: #475569;">We have successfully compiled your customized <strong>Enterprise AI Operational Diagnostic Report</strong> for <strong>${company || 'your business'}</strong>. Below is a summary of the efficiency opportunities unlocked by our analyzer.</p>
-          
-          <!-- Score Dashboard -->
-          <div style="background-color: #f1f5f9; border-radius: 16px; padding: 25px; margin: 30px 0; border: 1px solid #e2e8f0;">
-            <table style="width: 100%; border-collapse: collapse;">
-              <tr>
-                <td style="width: 50%; text-align: left; vertical-align: middle;">
-                  <span style="font-size: 11px; font-weight: bold; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 5px;">AI Readiness Score</span>
-                  <span style="font-size: 28px; font-weight: 800; color: #0f172a; display: block;">${analysisResult.readinessScore}<span style="font-size: 18px; color: #94a3b8; font-weight: 500;">/100</span></span>
-                  <span style="display: inline-block; font-size: 11px; font-weight: bold; background-color: #0284c7; color: #ffffff; padding: 3px 10px; border-radius: 12px; margin-top: 5px;">${analysisResult.readinessTier} Tier</span>
-                </td>
-                <td style="width: 50%; text-align: right; vertical-align: middle; border-left: 2px solid #e2e8f0; padding-left: 15px;">
-                  <span style="font-size: 11px; font-weight: bold; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 5px;">Projected Reclaimable ROI</span>
-                  <span style="font-size: 28px; font-weight: 800; color: #16a34a; display: block;">${formatCurrencyValue(analysisResult.annualReclaimedROI, currencyCode)}</span>
-                  <span style="font-size: 12px; color: #64748b; display: block; margin-top: 5px;">${analysisResult.reclaimedTimeHours} hours saved / week</span>
-                </td>
-              </tr>
-            </table>
+  const kpiScorecardHtml = `
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: separate; border-spacing: 0; margin: 0 0 24px 0; background-color: transparent; border: 1px solid #DFE7E3; border-radius: 10px; overflow: hidden;">
+      <tr>
+        <td class="stack-col" style="width: 50%; padding: 20px 20px; vertical-align: top;">
+          <div style="font-family: ${FONT_STACK}; font-size: 10.5px; line-height: 1.3; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: #6B7974; margin: 0 0 8px 0;">
+            AI Readiness Score
           </div>
-
-          <!-- Executive Diagnosis -->
-          <h3 style="font-size: 16px; font-weight: bold; color: #0f172a; margin-top: 0; margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Executive Diagnosis</h3>
-          <p style="font-size: 13.5px; line-height: 1.6; color: #475569; font-style: italic; margin-bottom: 30px; background-color: #f8fafc; border-left: 3px solid #64748b; padding: 12px 15px; border-radius: 0 8px 8px 0;">"${analysisResult.executiveDiagnosis}"</p>
-
-          <!-- Audited Focus Areas -->
-          <h3 style="font-size: 16px; font-weight: bold; color: #0f172a; margin-top: 0; margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Audited Focus Areas</h3>
-          <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 30px;">
-            ${analysisResult.departments.map((dept, idx) => `
-              <tr style="${idx % 2 === 0 ? 'background-color: #f8fafc;' : ''}">
-                <td style="padding: 12px 10px; font-weight: bold; color: #0f172a; width: 40%; border-bottom: 1px solid #f1f5f9; vertical-align: top;">${dept.name}</td>
-                <td style="padding: 12px 10px; color: #475569; width: 60%; border-bottom: 1px solid #f1f5f9; vertical-align: top;">${dept.friction}</td>
-              </tr>
-            `).join('')}
-          </table>
-
-          <!-- CTA Button -->
-          <div style="text-align: center; margin: 35px 0 10px 0;">
-            <a href="${websiteUrl}/analyzer" style="background: linear-gradient(135deg, #0284c7 0%, #3b82f6 100%); color: #ffffff; text-decoration: none; padding: 15px 35px; font-size: 14px; font-weight: 700; border-radius: 50px; display: inline-block; box-shadow: 0 8px 20px rgba(59, 130, 246, 0.35); text-transform: uppercase; letter-spacing: 0.5px;">Access Your Live Dashboard</a>
+          <div style="font-family: ${FONT_STACK}; font-size: 32px; line-height: 1.1; font-weight: 600; color: #0F1513;">
+            ${escapeHtml(analysisResult.readinessScore)}<span style="font-size: 17px; font-weight: 400; color: #7D8A85;">/100</span>
           </div>
-        </div>
-
-        <!-- Divider -->
-        <hr style="border: none; border-top: 1px solid #f1f5f9; margin: 0 30px;" />
-
-        <!-- Footer -->
-        <div style="padding: 30px; text-align: center; background-color: #f8fafc;">
-          <p style="font-size: 13px; color: #64748b; margin-top: 0; margin-bottom: 5px;">Your comprehensive operational audit report PDF is attached to this email.</p>
-          <p style="font-size: 11px; color: #94a3b8; margin-top: 0; margin-bottom: 0;">&copy; 2026 AIMLpartner. All rights reserved. Contact: info@aimlpartner.com</p>
-        </div>
-      </div>
-    </div>
+          <div style="margin-top: 10px;">
+            <span style="display: inline-block; padding: 4px 10px; background-color: transparent; border: 1px solid #C6DDD3; border-radius: 5px; font-family: ${FONT_STACK}; font-size: 11px; font-weight: 600; color: #175942;">
+              ${escapeHtml(analysisResult.readinessTier)} Tier
+            </span>
+          </div>
+        </td>
+        <td class="stack-col stack-col-spacer" style="width: 50%; padding: 20px 20px; border-left: 1px solid #DFE7E3; vertical-align: top;">
+          <div style="font-family: ${FONT_STACK}; font-size: 10.5px; line-height: 1.3; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: #6B7974; margin: 0 0 8px 0;">
+            Projected Annual ROI
+          </div>
+          <div style="font-family: ${FONT_STACK}; font-size: 30px; line-height: 1.1; font-weight: 600; color: #175942;">
+            ${escapeHtml(roiFormatted)}
+          </div>
+          <div style="margin-top: 10px; font-family: ${FONT_STACK}; font-size: 12.5px; color: #56645F;">
+            ~${escapeHtml(analysisResult.reclaimedTimeHours)} hours reclaimed / week
+          </div>
+        </td>
+      </tr>
+    </table>
   `;
+
+  const departmentsTableHtml = departments.length
+    ? `
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: separate; border-spacing: 0; margin: 0 0 24px 0; background-color: transparent; border: 1px solid #DFE7E3; border-radius: 10px; overflow: hidden;">
+        <tr>
+          <td colspan="2" style="padding: 12px 18px; background-color: transparent; border-bottom: 1px solid #DFE7E3; font-family: ${FONT_STACK}; font-size: 10.5px; line-height: 1.3; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: #175942;">
+            Audited Focus Areas
+          </td>
+        </tr>
+        ${departments
+          .map(
+            (dept, idx) => `
+          <tr>
+            <td class="detail-label" style="width: 34%; padding: 13px 18px; ${idx === 0 ? '' : 'border-top: 1px solid #E6ECE9;'} font-family: ${FONT_STACK}; font-size: 13.5px; line-height: 1.45; font-weight: 600; color: #0F1513; vertical-align: top;">
+              ${escapeHtml(dept.name)}
+            </td>
+            <td class="detail-value" style="width: 66%; padding: 13px 18px; ${idx === 0 ? '' : 'border-top: 1px solid #E6ECE9;'} font-family: ${FONT_STACK}; font-size: 13.5px; line-height: 1.55; color: #4E5B56; vertical-align: top;">
+              ${escapeHtml(dept.friction)}
+            </td>
+          </tr>
+        `
+          )
+          .join('')}
+      </table>
+    `
+    : '';
+
+  const dashboardHref = `${(websiteUrl || 'https://aimlpartner.com').replace(/\/$/, '')}/analyzer`;
+
+  const bodyHtml = [
+    renderGreeting(
+      name,
+      `Your AI Operational Diagnostic Report for <strong style="color: #111715;">${escapeHtml(company || 'your business')}</strong> is complete and attached as a formatted PDF.`
+    ),
+
+    kpiScorecardHtml,
+
+    analysisResult?.executiveDiagnosis
+      ? renderCalloutBox({
+          label: 'Executive Diagnosis',
+          body: analysisResult.executiveDiagnosis,
+          accent: true,
+        })
+      : '',
+
+    departmentsTableHtml,
+
+    renderCtaRow({
+      primaryLabel: 'Open Interactive Analyzer',
+      primaryHref: dashboardHref,
+      secondaryLabel: 'Book $500 AI Opportunity Audit',
+      secondaryHref: 'https://aimlpartner.com/ai-opportunity-audit',
+    }),
+  ].join('');
+
+  return renderEnterpriseEmail({
+    preheader: `Readiness Score ${analysisResult.readinessScore}/100 · Projected ROI ${roiFormatted}. Full PDF attached.`,
+    statusBadge: 'AUDIT REPORT READY',
+    eyebrow: 'AI Operational Diagnostic',
+    title: `${company || analysisResult.businessName || 'Your Business'} Diagnostic Summary`,
+    subtitle: 'Full downloadable PDF report attached.',
+    bodyHtml,
+    variant: 'client',
+  });
 }

@@ -1,7 +1,7 @@
 import { getGoogleGenAI } from '../lib/gemini.js';
 import { sendEmails, FROM_EMAIL, TO_EMAIL } from '../lib/mailer.js';
 import { generateIcsContent } from '../lib/calendar.js';
-import { MEETING_LINK, SMTP_USER } from '../config/env.js';
+import { MEETING_LINK, SMTP_USER, FOUNDER_EMAIL } from '../config/env.js';
 import { clientBuildEmail } from '../templates/clientBuildEmail.js';
 import { adminBuildEmail } from '../templates/adminBuildEmail.js';
 
@@ -70,15 +70,15 @@ Write a brief 1-sentence introduction, then output the complete Google AI Studio
 
     // Build email options
     const clientMailOptions = {
-      from: `"AIMLpartner Customizer" <${FROM_EMAIL}>`,
-      replyTo: 'info@aimlpartner.com',
+      from: `"AIML Partner" <${FROM_EMAIL}>`,
+      replyTo: FOUNDER_EMAIL,
       to: email,
-      subject: 'Confirmed: Your Custom AI Agent Demo - AIMLpartner',
+      subject: 'Confirmed: Your Custom AI Agent Demo — AIML Partner',
       html: clientBuildEmail({ name, departmentName, selectedDate, selectedTime, meetLink, systemPromptText }),
     };
 
     const adminMailOptions = {
-      from: `"AIMLpartner Customizer" <${FROM_EMAIL}>`,
+      from: `"AIML Partner Studio" <${FROM_EMAIL}>`,
       replyTo: email,
       to: TO_EMAIL,
       subject: `[Agent Build + Demo Booked] Custom ${departmentName} Agent for ${company}`,

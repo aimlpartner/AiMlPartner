@@ -1,6 +1,6 @@
 import { sendEmails, FROM_EMAIL, TO_EMAIL } from '../lib/mailer.js';
 import { generateIcsContent } from '../lib/calendar.js';
-import { MEETING_LINK, SMTP_USER } from '../config/env.js';
+import { MEETING_LINK, SMTP_USER, FOUNDER_EMAIL } from '../config/env.js';
 import { clientBookCallEmail } from '../templates/clientBookCallEmail.js';
 import { adminBookCallEmail } from '../templates/adminBookCallEmail.js';
 
@@ -21,15 +21,15 @@ export async function bookCallHandler(req, res) {
     const meetLink = MEETING_LINK;
 
     const clientMailOptions = {
-      from: `"AIMLpartner Consultation" <${FROM_EMAIL}>`,
-      replyTo: 'info@aimlpartner.com',
+      from: `"AIML Partner" <${FROM_EMAIL}>`,
+      replyTo: FOUNDER_EMAIL,
       to: email,
-      subject: 'Confirmed: 1-on-1 AI Strategy Session - AIMLpartner',
+      subject: 'Confirmed: 1-on-1 Strategy Session — AIML Partner',
       html: clientBookCallEmail({ name, selectedDate, selectedTime, scope, meetLink }),
     };
 
     const adminMailOptions = {
-      from: `"AIMLpartner Consultation" <${FROM_EMAIL}>`,
+      from: `"AIML Partner Bookings" <${FROM_EMAIL}>`,
       replyTo: email,
       to: TO_EMAIL,
       subject: `[Consultation Booked] Strategy Call scheduled by ${company || 'Visitor'} (${name})`,

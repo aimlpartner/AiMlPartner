@@ -22,15 +22,16 @@
     "@vitejs/plugin-react": "^5.0.4",
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
-    "firebase": "^12.12.0",
+    "firebase": "^13.5.1",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
-    "nodemailer": "^8.0.10",
+    "nodemailer": "^10.6.7",
     "pdfkit": "^0.18.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-helmet-async": "^3.0.0",
     "react-router-dom": "^7.14.0",
+    "resend": "^6.45.0",
     "simple-icons": "^16.30.0",
     "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",
@@ -41,5 +42,11 @@
     "@types/node": "^22.14.0",
     "autoprefixer": "^10.4.21",
     "typescript": "~5.8.2"
+  },
+  "overrides": {
+    "qs": "^6.17.2",
+    "tsx": {
+      "esbuild": "^0.28.2"
+    }
   }
 }

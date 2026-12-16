@@ -7,6 +7,7 @@ import { SEO } from '../components/SEO';
 import { USIntakeCTA } from '../components/us/USIntakeCTA';
 import {
   BUSINESS_EMAIL,
+  FOUNDER_EMAIL,
   CONTACT_SERVICE_OPTIONS,
   BUDGET_OPTIONS,
   TIMELINE_OPTIONS,
@@ -326,20 +327,36 @@ export function Contact() {
 
           {/* Side Info (4 cols) */}
           <div className="lg:col-span-4 space-y-6">
-            <div className="rounded-2xl bg-[#13161B] border border-white/[0.07] p-7 space-y-4">
+            <div className="rounded-2xl bg-[#13161B] border border-white/[0.07] p-7 space-y-5">
               <div className="w-10 h-10 rounded-xl bg-[#6EC1A5]/10 text-[#6EC1A5] flex items-center justify-center">
                 <Mail size={18} />
               </div>
-              <div>
-                <div className="text-xs font-medium uppercase tracking-[0.12em] text-[#6C7572] mb-1">
-                  Email us directly
+              <div className="divide-y divide-white/[0.06]">
+                <div className="pb-4">
+                  <div className="text-xs font-medium uppercase tracking-[0.12em] text-[#6C7572] mb-1">
+                    General inquiries
+                  </div>
+                  <a
+                    href={`mailto:${BUSINESS_EMAIL}`}
+                    className="text-base font-medium text-[#6EC1A5] hover:text-[#82D0B6] transition-colors"
+                  >
+                    {BUSINESS_EMAIL}
+                  </a>
                 </div>
-                <a
-                  href={`mailto:${BUSINESS_EMAIL}`}
-                  className="text-base font-medium text-[#6EC1A5] hover:text-[#82D0B6] transition-colors"
-                >
-                  {BUSINESS_EMAIL}
-                </a>
+                <div className="pt-4">
+                  <div className="text-xs font-medium uppercase tracking-[0.12em] text-[#6C7572] mb-1">
+                    Direct founder line
+                  </div>
+                  <a
+                    href={`mailto:${FOUNDER_EMAIL}`}
+                    className="text-base font-medium text-[#6EC1A5] hover:text-[#82D0B6] transition-colors"
+                  >
+                    {FOUNDER_EMAIL}
+                  </a>
+                  <p className="text-xs text-[#8A9490] mt-1.5 leading-relaxed">
+                    Direct access to Deepak for project &amp; partnership questions.
+                  </p>
+                </div>
               </div>
             </div>
 

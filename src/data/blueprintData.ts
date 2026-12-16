@@ -1,4 +1,5 @@
 export const BUSINESS_EMAIL = 'info@aimlpartner.com';
+export const FOUNDER_EMAIL = 'deepak@aimlpartner.com';
 
 export interface BlueprintPillar {
   num: string;
